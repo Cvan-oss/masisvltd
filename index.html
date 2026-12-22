@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Masis V</title>
+<meta name="description" content="Every open UK public tender in your trade, free every Monday. When you win and need cash before the buyer pays, we introduce you to a lender.">
+<meta name="claude:search" content="One-page website for a London firm that sends UK businesses the public tenders in their trade every week and introduces them to lenders when a won contract needs cash. Deep blue design with a live dot map of the UK where each point is an open public contract, a scroll-driven cash-gap chart and a cash advance calculator. Similar to a fintech or private credit landing page.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a2540;--bg2:#0c2c4c;--deep:#061a2e;--ink:#ffffff;--soft:#c9d6e3;--mute:#9fb3c8;--line:rgba(143,211,255,.16);--sky:#8fd3ff;--pink:#ff5c8a;--sans:'Hanken Grotesk',system-ui,sans-serif;--serif:'Instrument Serif',Georgia,serif;--mono:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:30;width:min(1200px,calc(100% - 20px));display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 20px;border:1px solid var(--line);border-radius:14px;background:rgba(6,26,46,.55);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%)}
+.brand{display:flex;align-items:baseline;gap:10px;text-decoration:none;font-weight:600;letter-spacing:.22em;font-size:14px}
+.brand i{font-family:var(--serif);font-style:normal;font-size:26px;letter-spacing:0;color:var(--sky)}
+.links{display:flex;align-items:center;gap:24px;font-size:14px}
+.links a{text-decoration:none;color:var(--mute);transition:color .2s}.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 20px;border:0;border-radius:10px;background:var(--ink);color:var(--deep)!important;text-decoration:none;font:600 15px var(--sans);cursor:pointer;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 40px -10px rgba(143,211,255,.55)}
+.btn.pink{background:var(--pink);color:#fff!important}.btn.pink:hover{box-shadow:0 12px 40px -10px rgba(255,92,138,.6)}
+.btn.ghost{background:transparent;color:var(--ink)!important;border:1px solid rgba(255,255,255,.3)}
+:focus-visible{outline:2px solid var(--sky);outline-offset:3px}
+@media(max-width:820px){.links a:not(.btn){display:none}}
+
+.hero{position:relative;min-height:100svh;padding:120px 0 56px;overflow:hidden;background:radial-gradient(70% 60% at 75% 40%,#123a63 0%,var(--bg) 60%),var(--bg)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center;min-height:calc(100svh - 176px)}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.stamp{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--soft)}
+.stamp b{width:8px;height:8px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 0 rgba(255,92,138,.6);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px rgba(255,92,138,0)}100%{box-shadow:0 0 0 0 rgba(255,92,138,0)}}
+.sum{font:300 clamp(40px,5.4vw,84px)/1 var(--sans);letter-spacing:-.04em;margin:18px 0 0;font-variant-numeric:tabular-nums;white-space:nowrap}
+h1{font:300 clamp(30px,3.6vw,50px)/1.08 var(--sans);letter-spacing:-.02em;margin:14px 0 0;max-width:620px}
+h1 em{font:italic 400 1.08em var(--serif);color:var(--sky)}
+.lede{color:var(--soft);max-width:540px;margin:22px 0 0}
+form.get{display:flex;flex-wrap:wrap;margin-top:30px;max-width:580px;border:1px solid var(--line);border-radius:14px;padding:6px;background:rgba(6,26,46,.6);backdrop-filter:blur(10px)}
+form.get input,form.get select{flex:1 1 180px;min-height:48px;border:0;background:transparent;color:var(--ink);font:16px var(--sans);padding:0 14px}
+form.get select{flex:0 1 170px;border-left:1px solid var(--line)}form.get select option{background:var(--deep)}
+form.get .btn{flex:1 1 180px}
+.fine{font-size:14px;color:var(--mute);margin-top:12px}
+.fine b{color:var(--ink);font-weight:500}
+.ok{display:none;margin-top:14px;padding:12px 16px;border-radius:10px;background:rgba(143,211,255,.1);color:var(--sky);font-size:15px}
+.map{position:relative;height:min(78svh,760px)}
+#map{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+.legend{position:absolute;left:0;bottom:0;display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--mute)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:9px;height:9px;border-radius:50%;background:var(--sky)}.legend i.p{background:var(--pink)}
+.tip{position:absolute;pointer-events:none;z-index:5;max-width:280px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:rgba(6,26,46,.85);backdrop-filter:blur(14px);font-size:14px;line-height:1.4;opacity:0;transform:translateY(6px);transition:opacity .2s,transform .2s}
+.tip.on{opacity:1;transform:none}
+.tip b{display:block;font-weight:500;margin-bottom:4px}.tip span{color:var(--mute)}.tip em{display:block;font-style:normal;font-family:var(--mono);color:var(--pink);margin-top:8px}
+@media(max-width:900px){.hero{padding-top:96px}.map{height:56svh}.hero .wrap{min-height:0}}
+.mbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;display:none;transform:translateY(120%);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.mbar.on{transform:none}
+@media(max-width:900px){.mbar{display:flex}.mbar .btn{flex:1;min-height:52px;box-shadow:0 10px 40px -8px rgba(0,0,0,.6)}footer{padding-bottom:96px}}
+
+.band{border-block:1px solid var(--line);background:var(--deep);overflow:hidden;white-space:nowrap;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.band div{display:inline-flex;padding:18px 0;animation:mq 80s linear infinite;font-size:15px}
+.band span{padding:0 32px;border-right:1px solid var(--line);color:var(--soft)}.band span b{color:var(--ink);font-weight:500}.band span em{font-style:normal;font-family:var(--mono);color:var(--sky);margin-left:12px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+section{position:relative;padding:120px 0}
+h2{font:300 clamp(36px,5vw,72px)/1.02 var(--sans);letter-spacing:-.03em;margin:0;max-width:900px}
+h2 em{font:italic 400 1.06em var(--serif);color:var(--sky)}
+.kick{color:var(--pink);font-size:15px;margin:0 0 18px;font-weight:500}
+
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);margin-top:56px}
+.figs div{padding:28px 24px 0 0}.figs div+div{padding-left:24px;border-left:1px solid var(--line)}
+.figs b{display:block;font:300 clamp(36px,4.4vw,60px)/1 var(--sans);letter-spacing:-.03em}
+.figs p{margin:12px 0 0;color:var(--mute);font-size:15px}
+@media(max-width:820px){.figs{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}.figs div:nth-child(3){padding-left:0;border-left:0}}
+
+.gap{height:300vh;padding:0;background:var(--deep)}
+.gap .pin{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:center;max-width:1240px;margin:0 auto;padding:90px 24px 40px}
+@media(max-width:900px){.gap .pin{grid-template-columns:minmax(0,1fr);align-content:center;gap:20px}}
+.gap.flat{height:auto}.gap.flat .pin{position:static;height:auto;padding:100px 24px}.gap.flat .chart{height:340px}
+.steps{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:16px}
+.steps li{padding:16px 18px;border:1px solid var(--line);border-radius:12px;color:var(--mute);transition:all .5s}
+.steps li b{display:block;color:var(--ink);font-weight:500;margin-bottom:2px}
+.steps li.on{border-color:rgba(143,211,255,.5);background:rgba(143,211,255,.06);color:var(--soft)}
+.steps li.on.p{border-color:rgba(255,92,138,.55);background:rgba(255,92,138,.07)}
+.chart{position:relative;height:min(62svh,520px)}
+#cash{width:100%;height:100%;display:block}
+.delta{position:absolute;right:0;top:-10px;font:italic clamp(120px,16vw,240px)/.8 var(--serif);color:rgba(143,211,255,.08);pointer-events:none}
+
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;margin-top:56px;padding:44px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(160deg,var(--bg2),var(--deep))}
+@media(max-width:860px){.calc{grid-template-columns:minmax(0,1fr);padding:26px;gap:32px}}
+.f{display:block;margin-bottom:30px}
+.f span{display:flex;justify-content:space-between;color:var(--mute);font-size:15px}
+.f output{font:400 clamp(28px,3vw,40px)/1.1 var(--sans);color:var(--ink);letter-spacing:-.02em}
+input[type=range]{width:100%;height:44px;accent-color:var(--sky)}
+.res{display:flex;flex-direction:column;justify-content:center;gap:14px}
+.res big{font:300 clamp(54px,7vw,96px)/1 var(--sans);letter-spacing:-.04em;color:var(--pink);font-variant-numeric:tabular-nums}
+.res small{font-size:14px;color:var(--mute)}
+
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:56px}
+.trio div{position:relative;overflow:hidden;padding:30px 28px 32px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.02);transition:background .4s,border-color .4s,transform .4s}
+.trio div:hover{background:rgba(143,211,255,.05);border-color:rgba(143,211,255,.35);transform:translateY(-4px)}
+.trio i{display:block;font:italic clamp(110px,11vw,160px)/.8 var(--serif);color:var(--sky);margin-bottom:26px}
+.trio h3{font-weight:500;font-size:21px;margin:0 0 8px}.trio p{margin:0;color:var(--mute);font-size:16px}
+@media(max-width:860px){.trio{grid-template-columns:minmax(0,1fr)}}
+
+.part{display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between;padding:48px;border-radius:20px;background:var(--ink);color:var(--deep)}
+.part h2{max-width:680px;font-size:clamp(30px,3.8vw,52px)}.part h2 em{color:#2a6fb0}
+.part p{margin:14px 0 0;color:#38506a;max-width:600px}
+.part .btn{background:var(--deep);color:#fff!important}
+@media(max-width:600px){.part{padding:28px}}
+.final{text-align:center;background:radial-gradient(60% 70% at 50% 100%,#123a63,var(--bg) 70%)}
+.final h2{margin:0 auto}.final .cta{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:34px}
+.mail{margin-top:18px;font-family:var(--mono);font-size:14px;color:var(--mute)}
+footer{border-top:1px solid var(--line);padding:36px 0 52px;font-size:13px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1s cubic-bezier(.2,.7,0,1),transform 1s cubic-bezier(.2,.7,0,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav>
+<a class="brand" href="#top"><i>Σ</i>MASIS V</a>
+<div class="links"><a href="#gap">Cash gap</a><a href="#calc">Calculator</a><a href="#how">How it works</a><a href="#partners">Lenders</a><a class="btn" href="#top">Get my tenders</a></div>
+</nav>
+
+<header class="hero" id="top">
+<div class="wrap">
+<div>
+<div class="stamp"><b></b>Open UK public contracts, our count on 22 Dec 2026</div>
+<div class="sum" id="sum">£34,170,000,000</div>
+<h1>is on the table right now. <em>Every dot on this map</em> is a contract someone will win.</h1>
+<p class="lede">We read every UK public tender. Every Monday you get the open ones in your trade, free. When you win and the work needs cash before the buyer pays, we bring you a lender.</p>
+<form class="get" id="get">
+<label class="vh" for="em" style="position:absolute;left:-9999px">Work email</label>
+<input id="hp" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+<input id="em" type="email" required placeholder="Your work email" autocomplete="email">
+<label for="tr" style="position:absolute;left:-9999px">Trade</label>
+<select id="tr"><option>Construction</option><option>Fire safety</option><option>Roofing</option><option>Electrical</option><option>Highways and civils</option><option>Housing repairs</option><option>Facilities</option></select>
+<button class="btn pink" type="submit">Show me my tenders</button>
+</form>
+<div class="ok" id="ok">Thanks. Your first list will land on Monday.</div>
+<p class="fine">Free. One email a week. If you take a loan through us, <b>the lender pays our fee, never you.</b></p>
+</div>
+<div class="map">
+<canvas id="map" aria-label="Map of the UK where each dot is an open public tender, placed at the buyer's postcode"></canvas>
+<div class="tip" id="tip"></div>
+<div class="legend"><span><i></i>Under £5m or value not stated</span><span><i class="p"></i>£5m and more</span><span id="cnt">1,247 tenders, placed at the buyer's postcode</span></div>
+</div>
+</div>
+</header>
+
+<div class="band" aria-label="Open tenders this week"><div id="band"></div></div>
+
+<section>
+<div class="wrap">
+<p class="kick rv">The market nobody reads</p>
+<h2 class="rv">Every public contract in the UK is published. <em>Almost nobody reads them all.</em></h2>
+<div class="figs rv">
+<div><b>1,330</b><p>open tenders on Find a Tender and Contracts Finder</p></div>
+<div><b>449</b><p>worth more than £1 million each</p></div>
+<div><b>£7.75bn</b><p>in building and civil works alone</p></div>
+<div><b>30 days</b><p>the time a public buyer can take to pay you</p></div>
+</div>
+</div>
+</section>
+
+<section class="gap" id="gap">
+<div class="pin">
+<div>
+<p class="kick">Δ, the gap</p>
+<h2 style="font-size:clamp(32px,4vw,58px)">You win the contract. <em>Then you bankroll the public sector.</em></h2>
+<ol class="steps" id="steps">
+<li><b>Day 1</b>Steel, scaffolding and wages leave your account.</li>
+<li class="p"><b>Day 30 to 60</b>You invoice, then wait up to 30 days. Your cash is stuck.</li>
+<li><b>With a lender</b>The gap is covered. You keep going and bid on the next one.</li>
+</ol>
+</div>
+<div class="chart"><div class="delta" aria-hidden="true">Δ</div><svg id="cash" role="img" aria-label="Your cash falls when work starts and stays low until the buyer pays. With a lender it stays level."></svg></div>
+</div>
+</section>
+
+<section id="calc">
+<div class="wrap">
+<p class="kick rv">Your number</p>
+<h2 class="rv">How much cash will your next contract <em>swallow?</em></h2>
+<div class="calc rv">
+<div>
+<label class="f" for="v"><span>Contract value<output id="vo">£400,000</output></span><input id="v" type="range" min="50000" max="5000000" step="50000" value="400000"></label>
+<label class="f" for="m"><span>Contract length<output id="mo">9 months</output></span><input id="m" type="range" min="3" max="36" step="1" value="9"></label>
+<small style="color:var(--mute);font-size:14px">Estimate: one month of work before your first invoice, plus up to 30 days for the buyer to pay.</small>
+</div>
+<div class="res">
+<span style="color:var(--soft)">Cash you front before the buyer pays</span>
+<big id="gv">£89,000</big>
+<a class="btn" id="ga" href="mailto:contact@masisvltd.com?subject=Lender%20offer">Get a lender's offer for £89,000</a>
+<small>No cost to you. The lender pays our fee. contact@masisvltd.com</small>
+</div>
+</div>
+</div>
+</section>
+
+<section id="how" style="padding-top:40px">
+<div class="wrap">
+<p class="kick rv">How it works</p>
+<h2 class="rv">Three letters. <em>One unfair advantage.</em></h2>
+<div class="trio">
+<div class="rv"><i>Σ</i><h3>We read everything</h3><p>Every open notice on Find a Tender and Contracts Finder, every week.</p></div>
+<div class="rv"><i>Φ</i><h3>You see what fits</h3><p>Your trade, your region, the closing date and the link to each notice.</p></div>
+<div class="rv"><i>Ω</i><h3>You win, we fund the gap</h3><p>Need cash before the buyer pays? One reply and a lender's offer lands on your desk.</p></div>
+</div>
+</div>
+</section>
+
+<section id="partners" style="padding-top:40px">
+<div class="wrap">
+<div class="part rv">
+<div><h2>Lenders and advisers: <em>firms that just won public money,</em> the week they win it.</h2><p>We follow every UK contract award. If you lend to or advise contractors and suppliers, send us your criteria.</p></div>
+<a class="btn" href="mailto:contact@masisvltd.com?subject=Partner%20criteria">Send your criteria</a>
+</div>
+</div>
+</section>
+
+<section class="final">
+<div class="wrap">
+<h2 class="rv">£34 billion is open. <em>Take your share.</em></h2>
+<div class="cta rv"><a class="btn pink" href="#top">Get Monday's tenders, free</a><a class="btn ghost" href="#calc">Work out my cash gap</a></div>
+<div class="mail">contact@masisvltd.com</div>
+</div>
+</section>
+
+<div class="mbar" id="mbar"><a class="btn pink" href="#top">Get Monday's tenders, free</a></div>
+<footer>
+<div class="wrap">
+<div>Masis V Ltd · Company no. 17520754 · Registered in England and Wales<br>71-75 Shelton Street, Covent Garden, London WC2H 9JQ</div>
+<div>We introduce businesses to lenders. We do not lend or give financial advice.<br>Figures: our count of open notices, Find a Tender and Contracts Finder, 22 Dec 2026.</div>
+</div>
+</footer>
+
+<script>
+{
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (i) => document.getElementById(i);
+const gbp = (x) => '£' + Math.round(x).toLocaleString('en-GB');
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// counter
+const END = 34170000000;
+if (!RM) { const t0 = performance.now(); const tick = (t) => { const k = Math.min(1, (t - t0) / 2600); $('sum').textContent = gbp(END * (1 - (1 - k) ** 4)); if (k < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); }
+
+// form
+$('get').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if ($('hp').value) return;
+  const b = e.target.querySelector('button'); b.disabled = true; b.textContent = 'Sending...';
+  let ok = false;
+  try {
+    const r = await fetch('https://formsubmit.co/ajax/contact@masisvltd.com', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ email: $('em').value, trade: $('tr').value, type: 'Monday tenders sign-up', _subject: 'New sign-up: ' + $('em').value, _template: 'table', _replyto: $('em').value, _captcha: 'false' }) });
+    const j = await r.json().catch(() => ({})); ok = r.ok && String(j.success) === 'true';
+  } catch (x) {}
+  $('ok').textContent = ok ? 'Thanks. Your first list will land on Monday.' : 'Sending failed. Please write to contact@masisvltd.com';
+  $('ok').style.display = 'block'; b.disabled = false; b.textContent = 'Show me my tenders'; if (ok) e.target.reset();
+});
+
+// band
+const BAND = [['Windows and external doors','Broadacres Housing','£52,000,000'],['Kitchen framework','Places for People','£37,837,215'],['Electrical works','Kirklees Council','£30,000,000'],['Fire remedial works','Basildon Council','£30,000,000'],['New Town Quarter','Wheatley Housing Group','£30,000,000'],['Cressy Place construction','Tower Hamlets','£20,015,041'],['Civils delivery partnership','VIA East Midlands','£20,000,000'],['Hard and soft landscaping','Enfield Council','£20,000,000'],['Poverest housing scheme','Bromley Council','£19,000,000']];
+const bh = BAND.map((b) => `<span><b>${b[0]}</b> · ${b[1]}<em>${b[2]}</em></span>`).join('');
+$('band').innerHTML = bh + bh;
+
+// map
+const cv = $('map'), cx = cv.getContext('2d'), tip = $('tip');
+let P = [], W = 0, H = 0, born = 0, hover = -1;
+const L0 = -8.3, L1 = 1.9, A0 = 49.85, A1 = 60.9, K = Math.cos(54.5 * Math.PI / 180);
+let CX = 0, CY = 0, SP = 0, live = true;
+function fit() {
+  const r = cv.getBoundingClientRect(), d = devicePixelRatio || 1;
+  W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0);
+  const sw = (L1 - L0) * K, sh = A1 - A0, s = Math.min((W - 40) / sw, (H - 60) / sh) * 1.08;
+  CX = W / 2; CY = (H - 40) / 2;
+  for (const p of P) { p.x = ((p.lo - L0) * K - sw / 2) * s; p.y = ((A1 - p.la) - sh / 2) * s; }
+}
+function draw() {
+  const t = performance.now();
+  cx.clearRect(0, 0, W, H);
+  const age = RM ? 99 : (t - born) / 1000;
+  const tilt = 0.5 + SP * 0.5, yaw = (RM ? 0 : Math.sin(t / 5200) * 0.16) - SP * 0.5;
+  const cy = Math.cos(yaw), sy = Math.sin(yaw), ct = Math.cos(tilt), st = Math.sin(tilt), F = 1100;
+  for (const p of P) {
+    const x1 = p.x * cy - p.y * sy, y1 = p.x * sy + p.y * cy, z = y1 * st, k = F / (F + z);
+    p.sx = CX + x1 * k; p.sy = CY + y1 * ct * k; p.k = k;
+  }
+  cx.lineWidth = 1;
+  for (let i = 0; i < P.length; i++) {
+    const p = P[i], a = Math.max(0, Math.min(1, (age - p.d) * 2));
+    if (!a) continue;
+    if (p.big) {
+      const hh = p.h * st * p.k * a, g = cx.createLinearGradient(0, p.sy, 0, p.sy - hh);
+      g.addColorStop(0, 'rgba(255,92,138,.08)'); g.addColorStop(1, 'rgba(255,92,138,.95)');
+      cx.strokeStyle = g; cx.lineWidth = 1.6; cx.beginPath(); cx.moveTo(p.sx, p.sy); cx.lineTo(p.sx, p.sy - hh); cx.stroke(); cx.lineWidth = 1;
+      cx.fillStyle = '#ffd1de'; cx.beginPath(); cx.arc(p.sx, p.sy - hh, 1.6 * p.k * a, 0, 7); cx.fill();
+    }
+    cx.globalAlpha = a * (hover === i ? 1 : 0.85);
+    cx.fillStyle = p.big ? '#ff5c8a' : '#8fd3ff';
+    cx.beginPath(); cx.arc(p.sx, p.sy, Math.max(0.6, (p.r + (hover === i ? 3 : 0)) * p.k * a), 0, 7); cx.fill();
+    cx.globalAlpha = 1;
+  }
+  if (!RM) {
+    for (const q of pulses) { const k = (t - q.t) / 1800; if (k > 1 || k < 0) continue; const p = P[q.i]; cx.strokeStyle = `rgba(255,92,138,${0.6 * (1 - k)})`; cx.beginPath(); cx.ellipse(p.sx, p.sy, 4 + k * 24, (4 + k * 24) * ct, 0, 0, 7); cx.stroke(); }
+    if (live) requestAnimationFrame(draw);
+  }
+}
+const pulses = [];
+fetch('pts.json').then((r) => r.json()).then((d) => {
+  P = d.map((q) => ({ lo: q[0], la: q[1] + (Math.random() - .5) * .04, v: q[2], t: q[3], b: q[4], f: q[5], big: q[2] >= 5e6, h: Math.min(110, Math.sqrt(Math.max(0, q[2])) / 60), r: Math.min(5, 1.3 + Math.sqrt(Math.max(0, q[2])) / 2200) }));
+  for (const p of P) { p.lo += (Math.random() - .5) * .06; p.d = (A1 - p.la) / (A1 - A0) * 1.6; }
+  $('cnt').textContent = P.length.toLocaleString('en-GB') + ' tenders, placed at the buyer\'s postcode';
+  fit(); born = performance.now();
+  if (RM) draw(); else { requestAnimationFrame(draw); const bigs = P.map((p, i) => p.big ? i : -1).filter((i) => i >= 0); setInterval(() => { pulses.push({ i: bigs[Math.floor(Math.random() * bigs.length)], t: performance.now() }); if (pulses.length > 12) pulses.shift(); }, 450); }
+});
+const ro1 = new ResizeObserver(() => { fit(); if (RM) draw(); }); ro1.observe(cv);
+function pick(ev) {
+  const r = cv.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top;
+  let best = -1, bd = 196;
+  for (let i = 0; i < P.length; i++) { const dx = P[i].sx - x, dy = P[i].sy - y, dd = dx * dx + dy * dy; if (dd < bd) { bd = dd; best = i; } }
+  hover = best;
+  if (best < 0) { tip.classList.remove('on'); if (RM) draw(); return; }
+  const p = P[best], when = new Date(p.f + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  tip.innerHTML = `<b>${esc(p.t)}</b><span>${esc(p.b)}</span><em>${p.v ? gbp(p.v) : 'Value not stated'} · closes ${esc(when)}</em>`;
+  tip.style.left = Math.min(x + 16, W - 290) + 'px'; tip.style.top = Math.max(0, y - 20) + 'px'; tip.classList.add('on');
+  if (RM) draw();
+}
+const hero = $('top');
+function onScroll() {
+  SP = Math.max(0, Math.min(1, scrollY / (hero.offsetHeight * 0.7)));
+  if (RM) draw();
+  $('mbar').classList.toggle('on', scrollY > hero.offsetHeight * 0.6);
+}
+addEventListener('scroll', onScroll, { passive: true });
+const io0 = new IntersectionObserver((es) => { const v = es[0].isIntersecting; if (v && !live && !RM) { live = true; requestAnimationFrame(draw); } else if (!v) live = false; });
+io0.observe(cv);
+cv.addEventListener('pointermove', pick); cv.addEventListener('pointerdown', pick);
+cv.addEventListener('pointerleave', () => { hover = -1; tip.classList.remove('on'); });
+
+// cash gap scroll scene
+const sv = $('cash'), steps = [...$('steps').children], gapSec = $('gap');
+let paths = null;
+function drawCash() {
+  const w = sv.clientWidth, h = sv.clientHeight; if (!w) return;
+  sv.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  const top = h * 0.22, low = h * 0.74, X = (k) => k * w;
+  const dNo = `M0 ${top} L${X(.14)} ${top} L${X(.22)} ${low} L${X(.7)} ${low} L${X(.78)} ${top} L${w} ${top}`;
+  const area = `M${X(.14)} ${top} L${X(.22)} ${low} L${X(.7)} ${low} L${X(.78)} ${top} Z`;
+  sv.innerHTML = `<line x1="0" y1="${h - 30}" x2="${w}" y2="${h - 30}" stroke="rgba(143,211,255,.25)"/>
+  <path id="ga1" d="${area}" fill="#ff5c8a" opacity="0"/>
+  <path id="no" d="${dNo}" fill="none" stroke="#9fb3c8" stroke-width="2.5"/>
+  <path id="yes" d="M0 ${top} L${w} ${top}" fill="none" stroke="#8fd3ff" stroke-width="3"/>
+  <text x="0" y="${h - 8}" fill="#9fb3c8" font-size="13" font-family="Hanken Grotesk">Day 1</text>
+  <text x="${X(.22)}" y="${h - 8}" fill="#9fb3c8" font-size="13" font-family="Hanken Grotesk">Invoice</text>
+  <text x="${X(.7)}" y="${h - 8}" fill="#9fb3c8" font-size="13" font-family="Hanken Grotesk">Buyer pays</text>
+  <text id="lg" x="${X(.3)}" y="${low - 14}" fill="#ff5c8a" font-size="16" font-family="Hanken Grotesk" opacity="0">Your cash, stuck</text>
+  <text id="ly" x="${X(.3)}" y="${top - 14}" fill="#8fd3ff" font-size="16" font-family="Hanken Grotesk" opacity="0">With a lender: level</text>`;
+  paths = ['no', 'yes'].map((id) => { const el = sv.querySelector('#' + id), L = el.getTotalLength(); el.style.strokeDasharray = L; return [el, L]; });
+  scene();
+}
+let flatP = 0, flatGo = false;
+function layoutGap() { const pin = gapSec.firstElementChild; gapSec.classList.remove('flat'); if (pin.scrollHeight > innerHeight + 2 || innerWidth < 900) gapSec.classList.add('flat'); }
+function scene() {
+  if (!paths) return;
+  const r = gapSec.getBoundingClientRect(), span = r.height - innerHeight, flat = gapSec.classList.contains('flat');
+  if (flat && !flatGo && r.top < innerHeight * 0.6) { flatGo = true; const t0 = performance.now(); const run = (t) => { flatP = Math.min(1, (t - t0) / 3200); scene(); if (flatP < 1) requestAnimationFrame(run); }; requestAnimationFrame(run); }
+  const p = RM ? 1 : flat ? flatP : Math.max(0, Math.min(1, -r.top / Math.max(1, span)));
+  const a = Math.min(1, p / 0.4), b = Math.max(0, Math.min(1, (p - 0.35) / 0.25)), c = Math.max(0, Math.min(1, (p - 0.62) / 0.3));
+  paths[0][0].style.strokeDashoffset = paths[0][1] * (1 - a);
+  paths[1][0].style.strokeDashoffset = paths[1][1] * (1 - c);
+  sv.querySelector('#ga1').setAttribute('opacity', 0.28 * b * (1 - c * 0.6));
+  sv.querySelector('#lg').setAttribute('opacity', b);
+  sv.querySelector('#ly').setAttribute('opacity', c);
+  steps.forEach((s, i) => s.classList.toggle('on', i === 0 ? p < 0.35 : i === 1 ? p >= 0.35 && p < 0.62 : p >= 0.62));
+}
+layoutGap(); addEventListener('resize', () => { layoutGap(); scene(); });
+const ro2 = new ResizeObserver(drawCash); ro2.observe(sv);
+addEventListener('scroll', scene, { passive: true });
+
+// calculator
+function calc() {
+  const v = +$('v').value, m = +$('m').value, g = Math.round(v / m * 2 / 1000) * 1000;
+  $('vo').textContent = gbp(v); $('mo').textContent = m + ' months'; $('gv').textContent = gbp(g);
+  $('ga').textContent = "Get a lender's offer for " + gbp(g);
+  $('ga').href = 'mailto:contact@masisvltd.com?subject=' + encodeURIComponent('Lender offer for ' + gbp(g));
+}
+$('v').addEventListener('input', calc); $('m').addEventListener('input', calc); calc();
+
+// reveal
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.15 });
+document.querySelectorAll('.rv').forEach((el, i) => { el.style.transitionDelay = (i % 3) * 90 + 'ms'; io.observe(el); });
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
