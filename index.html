@@ -109,6 +109,36 @@ input[type=range]{width:100%;height:44px;accent-color:var(--sky)}
 .part p{margin:14px 0 0;color:#38506a;max-width:600px}
 .part .btn{background:var(--deep);color:#fff!important}
 @media(max-width:600px){.part{padding:28px}}
+.stats{padding:56px 0 0}.stats .figs{margin-top:0}
+.flow h2,.vs h2{margin-bottom:56px}
+.pipe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;position:relative}
+.pipe::before{content:"";position:absolute;left:8%;right:8%;top:62px;height:1px;background:linear-gradient(90deg,transparent,var(--sky),var(--pink),transparent);opacity:.5}
+@media(max-width:900px){.pipe{grid-template-columns:minmax(0,1fr)}.pipe::before{display:none}}
+.mv{position:relative;padding:28px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,rgba(143,211,255,.05),rgba(6,26,46,.4));transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .5s}
+.mv:hover{transform:translateY(-6px);border-color:rgba(143,211,255,.4)}
+.gl{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--deep);border:1px solid var(--line);font:italic 38px/1 var(--serif);color:var(--sky);position:relative;z-index:1}
+.mv h3{font-weight:500;font-size:21px;margin:18px 0 18px}.mv>p{margin:18px 0 0;color:var(--mute);font-size:15px}
+.ui{border-radius:14px;background:#fff;color:#0a2540;padding:16px;box-shadow:0 30px 60px -30px rgba(0,0,0,.7);font-size:14px;min-height:210px}
+.ui small{display:block;color:#5b7189;font-size:12px}
+.mail .bar{display:flex;align-items:center;gap:5px;margin-bottom:10px}.mail .bar i{width:8px;height:8px;border-radius:50%;background:#d7dee6}.mail .bar span{margin-left:8px;font-size:12px;color:#5b7189}
+.mail .li{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:9px 0;border-top:1px solid #e8edf2}.mail .li b{font:600 14px/1.3 var(--sans);color:#0a2540;letter-spacing:0}.mail .li small{font-family:var(--sans)}.won b{padding-right:86px}.mail .li em{font-style:normal;font-weight:600;color:#ff3d72}.mail .li small{grid-column:1/-1}
+.won{position:relative}.won b{display:block;font-size:16px;margin:4px 0 14px}.won strong{display:block;font:300 34px/1.1 var(--sans);letter-spacing:-.02em;margin-bottom:14px}
+.stamp2{position:absolute;right:14px;top:14px;padding:4px 10px;border:2px solid #1f9d6a;color:#1f9d6a;border-radius:6px;font-weight:600;font-size:12px;transform:rotate(-6deg)}
+.tl{height:6px;border-radius:6px;background:#e8edf2;margin-bottom:6px;overflow:hidden}.tl span{display:block;height:100%;background:linear-gradient(90deg,#8fd3ff,#2a6fb0)}
+.off strong{display:block;font:300 40px/1.1 var(--sans);letter-spacing:-.02em;color:#0a2540;margin:4px 0 14px}
+.row2{display:flex;justify-content:space-between;padding:9px 0;border-top:1px solid #e8edf2}.row2 b{font-weight:600}
+.ok2{margin-top:12px;text-align:center;padding:9px;border-radius:8px;background:#0a2540;color:#fff;font-weight:600}
+.note{font-size:13px;color:var(--mute);margin-top:18px}
+.vs{padding-top:40px}
+.tbl{border:1px solid var(--line);border-radius:20px;overflow:hidden;font-size:16px}
+.th,.tr{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));align-items:center}
+.th span,.tr span{padding:18px 20px;text-align:center}.th span:first-child,.tr span:first-child{text-align:left}
+.th{color:var(--mute);font-size:14px}.tr{border-top:1px solid var(--line)}
+.us{background:rgba(143,211,255,.08);color:var(--ink)!important;font-weight:600}.th .us{color:var(--sky)!important}
+.y{color:var(--sky)}.tr .us.y{color:var(--pink)}.n{color:#5b7189}.h{color:var(--mute);font-size:14px}
+@media(max-width:600px){.th span,.tr span{padding:14px 8px;font-size:13px}.th,.tr{grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr))}}
+.motto{padding:140px 0;text-align:center;background:radial-gradient(50% 60% at 50% 50%,#123a63,var(--bg) 70%)}
+.motto p{margin:0 auto;max-width:980px;font:300 clamp(38px,5.6vw,84px)/1.02 var(--sans);letter-spacing:-.03em}.motto em{font:italic 400 1.06em var(--serif);color:var(--sky)}
 .final{text-align:center;background:radial-gradient(60% 70% at 50% 100%,#123a63,var(--bg) 70%)}
 .final h2{margin:0 auto}.final .cta{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:34px}
 .mail{margin-top:18px;font-family:var(--mono);font-size:14px;color:var(--mute)}
@@ -131,7 +161,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
 <div class="stamp"><b></b>Open UK public contracts, our count on 22 Dec 2026</div>
 <div class="sum" id="sum">£34,170,000,000</div>
 <h1>is on the table right now. <em>Every dot on this map</em> is a contract someone will win.</h1>
-<p class="lede">We read every UK public tender. Every Monday you get the open ones in your trade, free. When you win and the work needs cash before the buyer pays, we bring you a lender.</p>
+<p class="lede">The open tenders in your trade, every Monday, free. Win one, and we bring the capital.</p>
 <form class="get" id="get">
 <label class="vh" for="em" style="position:absolute;left:-9999px">Work email</label>
 <input id="hp" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
@@ -153,18 +183,54 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
 
 <div class="band" aria-label="Open tenders this week"><div id="band"></div></div>
 
-<section>
+<section class="stats">
+<div class="wrap figs rv">
+<div><b>1,330</b><p>open tenders</p></div>
+<div><b>449</b><p>over £1 million</p></div>
+<div><b>£7.75bn</b><p>in building works</p></div>
+<div><b>£0</b><p>cost to you</p></div>
+</div>
+</section>
+
+<section id="how" class="flow">
 <div class="wrap">
-<p class="kick rv">The market nobody reads</p>
-<h2 class="rv">Every public contract in the UK is published. <em>Almost nobody reads them all.</em></h2>
-<div class="figs rv">
-<div><b>1,330</b><p>open tenders on Find a Tender and Contracts Finder</p></div>
-<div><b>449</b><p>worth more than £1 million each</p></div>
-<div><b>£7.75bn</b><p>in building and civil works alone</p></div>
-<div><b>30 days</b><p>the time a public buyer can take to pay you</p></div>
+<h2 class="rv">From notice to capital. <em>In three moves.</em></h2>
+<div class="pipe">
+<div class="mv rv"><span class="gl">Σ</span><h3>Monday, 7am</h3>
+<div class="ui mail"><div class="bar"><i></i><i></i><i></i><span>Your tenders · week 52</span></div>
+<div class="li"><b>Fire remedial works</b><em>£30.0m</em><small>Basildon · closes 22 Jan</small></div>
+<div class="li"><b>Kings Hall refurbishment</b><em>£2.0m</em><small>Canterbury · closes 22 Jan</small></div>
+<div class="li"><b>Roofing and scaffolding</b><em>open</em><small>Brighton and Hove · closes 29 Jan</small></div></div>
+<p>Only your trade, only your region.</p></div>
+<div class="mv rv"><span class="gl">Φ</span><h3>You bid. You win.</h3>
+<div class="ui won"><div class="stamp2">Awarded</div><b>Kings Hall refurbishment</b><small>Contract value</small><strong>£2,000,000</strong><div class="tl"><span style="width:18%"></span></div><small>Day 1 of 300</small></div>
+<p>The notice, the deadline, the link. Nothing else.</p></div>
+<div class="mv rv"><span class="gl">Ω</span><h3>Capital in place</h3>
+<div class="ui off"><small>Cash gap covered</small><strong>£400,000</strong><div class="row2"><span>Fee to you</span><b>£0</b></div><div class="row2"><span>Paid by</span><b>The lender</b></div><div class="ok2">Introduced</div></div>
+<p>One reply. We bring the lender to you.</p></div>
+</div>
+<p class="note rv">Example figures for illustration.</p>
+</div>
+</section>
+
+<section class="vs">
+<div class="wrap">
+<h2 class="rv">Why firms choose <em>Masis V.</em></h2>
+<div class="tbl rv">
+<div class="th"><span></span><span class="us">Masis V</span><span>Tender portals</span><span>Finance brokers</span></div>
+<div class="tr"><span>Reads every UK notice</span><span class="us y">●</span><span class="y">●</span><span class="n">–</span></div>
+<div class="tr"><span>Filtered to your trade</span><span class="us y">●</span><span class="h">Partly</span><span class="n">–</span></div>
+<div class="tr"><span>Sees the contract you won</span><span class="us y">●</span><span class="n">–</span><span class="h">If you tell them</span></div>
+<div class="tr"><span>Brings the capital</span><span class="us y">●</span><span class="n">–</span><span class="y">●</span></div>
+<div class="tr"><span>Cost to you</span><span class="us"><b>£0</b></span><span class="h">Subscription</span><span class="h">Often a fee</span></div>
 </div>
 </div>
 </section>
+
+<section class="motto">
+<div class="wrap"><p class="rv">Capital, on the side of <em>the ones who build.</em></p></div>
+</section>
+
 
 <section class="gap" id="gap">
 <div class="pin">
@@ -201,17 +267,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
 </div>
 </section>
 
-<section id="how" style="padding-top:40px">
-<div class="wrap">
-<p class="kick rv">How it works</p>
-<h2 class="rv">Three letters. <em>One unfair advantage.</em></h2>
-<div class="trio">
-<div class="rv"><i>Σ</i><h3>We read everything</h3><p>Every open notice on Find a Tender and Contracts Finder, every week.</p></div>
-<div class="rv"><i>Φ</i><h3>You see what fits</h3><p>Your trade, your region, the closing date and the link to each notice.</p></div>
-<div class="rv"><i>Ω</i><h3>You win, we fund the gap</h3><p>Need cash before the buyer pays? One reply and a lender's offer lands on your desk.</p></div>
-</div>
-</div>
-</section>
+
 
 <section id="partners" style="padding-top:40px">
 <div class="wrap">
