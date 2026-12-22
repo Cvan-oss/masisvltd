@@ -345,9 +345,12 @@ $('get').addEventListener('submit', async (e) => {
   const b = e.target.querySelector('button'); b.disabled = true; b.textContent = 'Sending...';
   let ok = false;
   try {
-    const r = await fetch('https://formsubmit.co/ajax/contact@masisvltd.com', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ email: $('em').value, trade: $('tr').value, type: 'Monday tenders sign-up', _subject: 'New sign-up: ' + $('em').value, _template: 'table', _replyto: $('em').value, _captcha: 'false' }) });
-    const j = await r.json().catch(() => ({})); ok = r.ok && String(j.success) === 'true';
+    const fd = new FormData();
+    fd.append('email', $('em').value); fd.append('trade', $('tr').value); fd.append('type', 'Monday tenders sign-up');
+    fd.append('_subject', 'New sign-up: ' + $('em').value); fd.append('_template', 'table'); fd.append('_replyto', $('em').value); fd.append('_captcha', 'false');
+    const ac = new AbortController(); const to = setTimeout(() => ac.abort(), 15000);
+    await fetch('https://formsubmit.co/contact@masisvltd.com', { method: 'POST', mode: 'no-cors', body: fd, signal: ac.signal });
+    clearTimeout(to); ok = true;
   } catch (x) {}
   $('ok').textContent = ok ? 'Thanks. Your first list will land on Monday.' : 'Sending failed. Please write to contact@masisvltd.com';
   $('ok').style.display = 'block'; b.disabled = false; b.textContent = 'Show me my tenders'; if (ok) e.target.reset();
