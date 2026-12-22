@@ -63,7 +63,7 @@ form.get .btn{flex:1 1 180px}
 .band span{padding:0 32px;border-right:1px solid var(--line);color:var(--soft)}.band span b{color:var(--ink);font-weight:500}.band span em{font-style:normal;font-family:var(--mono);color:var(--sky);margin-left:12px}
 @keyframes mq{to{transform:translateX(-50%)}}
 
-section{position:relative;padding:120px 0}
+section{position:relative;padding:clamp(56px,7vw,92px) 0}
 h2{font:300 clamp(36px,5vw,72px)/1.02 var(--sans);letter-spacing:-.03em;margin:0;max-width:900px}
 h2 em{font:italic 400 1.06em var(--serif);color:var(--sky)}
 .kick{color:var(--pink);font-size:15px;margin:0 0 18px;font-weight:500}
@@ -77,7 +77,7 @@ h2 em{font:italic 400 1.06em var(--serif);color:var(--sky)}
 .gap{height:300vh;padding:0;background:var(--deep)}
 .gap .pin{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:center;max-width:1240px;margin:0 auto;padding:90px 24px 40px}
 @media(max-width:900px){.gap .pin{grid-template-columns:minmax(0,1fr);align-content:center;gap:20px}}
-.gap.flat{height:auto}.gap.flat .pin{position:static;height:auto;padding:100px 24px}.gap.flat .chart{height:340px}
+.gap.flat{height:auto}.gap.flat .pin{position:static;height:auto;padding:64px 24px}.gap.flat .chart{height:340px}
 .steps{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:16px}
 .steps li{padding:16px 18px;border:1px solid var(--line);border-radius:12px;color:var(--mute);transition:all .5s}
 .steps li b{display:block;color:var(--ink);font-weight:500;margin-bottom:2px}
@@ -87,7 +87,7 @@ h2 em{font:italic 400 1.06em var(--serif);color:var(--sky)}
 #cash{width:100%;height:100%;display:block}
 .delta{position:absolute;right:0;top:-10px;font:italic clamp(120px,16vw,240px)/.8 var(--serif);color:rgba(143,211,255,.08);pointer-events:none}
 
-.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;margin-top:56px;padding:44px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(160deg,var(--bg2),var(--deep))}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;margin-top:36px;padding:44px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(160deg,var(--bg2),var(--deep))}
 @media(max-width:860px){.calc{grid-template-columns:minmax(0,1fr);padding:26px;gap:32px}}
 .f{display:block;margin-bottom:30px}
 .f span{display:flex;justify-content:space-between;color:var(--mute);font-size:15px}
@@ -109,8 +109,8 @@ input[type=range]{width:100%;height:44px;accent-color:var(--sky)}
 .part p{margin:14px 0 0;color:#38506a;max-width:600px}
 .part .btn{background:var(--deep);color:#fff!important}
 @media(max-width:600px){.part{padding:28px}}
-.stats{padding:56px 0 0}.stats .figs{margin-top:0}
-.flow h2,.vs h2{margin-bottom:56px}
+.stats{padding:44px 0 0}.stats .figs{margin-top:0}
+.flow h2,.vs h2,.board h2{margin-bottom:32px}
 .pipe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;position:relative}
 .pipe::before{content:"";position:absolute;left:8%;right:8%;top:62px;height:1px;background:linear-gradient(90deg,transparent,var(--sky),var(--pink),transparent);opacity:.5}
 @media(max-width:900px){.pipe{grid-template-columns:minmax(0,1fr)}.pipe::before{display:none}}
@@ -129,7 +129,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--sky)}
 .row2{display:flex;justify-content:space-between;padding:9px 0;border-top:1px solid #e8edf2}.row2 b{font-weight:600}
 .ok2{margin-top:12px;text-align:center;padding:9px;border-radius:8px;background:#0a2540;color:#fff;font-weight:600}
 .note{font-size:13px;color:var(--mute);margin-top:18px}
-.vs{padding-top:40px}
+.vs{padding-top:24px}
 .tbl{border:1px solid var(--line);border-radius:20px;overflow:hidden;font-size:16px}
 .th,.tr{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));align-items:center}
 .th span,.tr span{padding:18px 20px;text-align:center}.th span:first-child,.tr span:first-child{text-align:left}
@@ -137,8 +137,28 @@ input[type=range]{width:100%;height:44px;accent-color:var(--sky)}
 .us{background:rgba(143,211,255,.08);color:var(--ink)!important;font-weight:600}.th .us{color:var(--sky)!important}
 .y{color:var(--sky)}.tr .us.y{color:var(--pink)}.n{color:#5b7189}.h{color:var(--mute);font-size:14px}
 @media(max-width:600px){.th span,.tr span{padding:14px 8px;font-size:13px}.th,.tr{grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr))}}
-.motto{padding:140px 0;text-align:center;background:radial-gradient(50% 60% at 50% 50%,#123a63,var(--bg) 70%)}
+.motto{padding:clamp(64px,8vw,104px) 0;text-align:center;background:radial-gradient(50% 60% at 50% 50%,#123a63,var(--bg) 70%)}
 .motto p{margin:0 auto;max-width:980px;font:300 clamp(38px,5.6vw,84px)/1.02 var(--sans);letter-spacing:-.03em}.motto em{font:italic 400 1.06em var(--serif);color:var(--sky)}
+.board{padding-top:56px}
+.bh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px 24px}.bh h2{margin-bottom:28px!important}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--mute)}.live i{width:8px;height:8px;border-radius:50%;background:#3ddc97;box-shadow:0 0 0 0 rgba(61,220,151,.6);animation:pl 2s infinite}
+@keyframes pl{70%{box-shadow:0 0 0 10px rgba(61,220,151,0)}100%{box-shadow:0 0 0 0 rgba(61,220,151,0)}}
+.grid6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.grid6{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:24px;gap:12px;margin:0 -24px;padding:0 24px 8px;scrollbar-width:none}.grid6::-webkit-scrollbar{display:none}.tc{flex:0 0 80%;scroll-snap-align:start}}
+.tc{position:relative;display:flex;flex-direction:column;gap:10px;padding:22px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(160deg,rgba(143,211,255,.06),rgba(6,26,46,.5));overflow:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .5s}
+.tc:hover{transform:translateY(-4px);border-color:rgba(143,211,255,.4)}
+.tc::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,rgba(143,211,255,.08) 50%,transparent 60%);transform:translateX(-100%);transition:transform 1.2s}
+.tc:hover::after{transform:translateX(100%)}
+.tc .v{font:300 34px/1 var(--sans);letter-spacing:-.02em}.tc .t{font-size:15px;line-height:1.35;min-height:2.7em}.tc .b{font-size:13px;color:var(--mute)}
+.tc .d{display:flex;justify-content:space-between;align-items:center;margin-top:4px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+.tc .d b{color:var(--pink);font-weight:600}
+.pipe::after{content:"";position:absolute;top:59px;left:8%;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 14px 3px var(--sky);animation:fl 4.5s cubic-bezier(.6,0,.4,1) infinite}
+@keyframes fl{0%{left:8%;opacity:0}10%{opacity:1}90%{opacity:1}100%{left:92%;opacity:0}}
+@media(max-width:900px){.pipe::after{display:none}}
+section+section::before{content:"";position:absolute;left:50%;top:0;width:min(1192px,calc(100% - 48px));height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(143,211,255,.14),transparent)}
+.gap::before,.motto::before,#partners::before,.final::before{display:none}
+.trust{border-top:1px solid var(--line);padding:22px 0}.trust .wrap{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between;font-size:13px;color:var(--mute)}.trust b{color:var(--ink);font-weight:600;margin-right:8px}
+@media(max-width:900px){section{padding:52px 0}.motto{padding:64px 0}.board{padding-top:40px}}
 .final{text-align:center;background:radial-gradient(60% 70% at 50% 100%,#123a63,var(--bg) 70%)}
 .final h2{margin:0 auto}.final .cta{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:34px}
 .mail{margin-top:18px;font-family:var(--mono);font-size:14px;color:var(--mute)}
@@ -192,9 +212,17 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
 </div>
 </section>
 
+<section class="board" id="board">
+<div class="wrap">
+<div class="bh rv"><h2>Closing soon. <em>£1m and up.</em></h2><span class="live"><i></i>Our count, 22 Dec 2026</span></div>
+<div class="grid6" id="grid6"></div>
+<p class="note rv">Real notices from Find a Tender and Contracts Finder. Monday's email filters them to your trade.</p>
+</div>
+</section>
+
 <section id="how" class="flow">
 <div class="wrap">
-<h2 class="rv">From notice to capital. <em>In three moves.</em></h2>
+<h2 class="rv">From notice to capital. <em>Three moves.</em></h2>
 <div class="pipe">
 <div class="mv rv"><span class="gl">Σ</span><h3>Monday, 7am</h3>
 <div class="ui mail"><div class="bar"><i></i><i></i><i></i><span>Your tenders · week 52</span></div>
@@ -269,7 +297,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
 
 
 
-<section id="partners" style="padding-top:40px">
+<section id="partners" style="padding-top:0">
 <div class="wrap">
 <div class="part rv">
 <div><h2>Lenders and advisers: <em>firms that just won public money,</em> the week they win it.</h2><p>We follow every UK contract award. If you lend to or advise contractors and suppliers, send us your criteria.</p></div>
@@ -286,6 +314,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
 </div>
 </section>
 
+<div class="trust"><div class="wrap">
+<span><b>Masis V Ltd</b> Registered in England and Wales, no. 17520754</span>
+<span><b>Sources</b> Find a Tender · Contracts Finder</span>
+<span><b>Fee model</b> Paid by the lender, never by you</span>
+</div></div>
 <div class="mbar" id="mbar"><a class="btn pink" href="#top">Get Monday's tenders, free</a></div>
 <footer>
 <div class="wrap">
@@ -369,6 +402,15 @@ function draw() {
 }
 const pulses = [];
 fetch('pts.json').then((r) => r.json()).then((d) => {
+  try {
+    const today = new Date().toISOString().slice(0, 10);
+    const top = d.filter((x) => x[2] >= 1e6 && x[2] < 5e9 && x[5] >= today).sort((a, b) => a[5] < b[5] ? -1 : a[5] > b[5] ? 1 : b[2] - a[2]).filter((x, i, a) => i === 0 || a[i - 1][5] !== x[5]).slice(0, 6);
+    const fm = (v) => v >= 1e9 ? '£' + (v / 1e9).toFixed(1) + 'bn' : '£' + (v / 1e6).toFixed(v >= 1e7 ? 0 : 1) + 'm';
+    const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    $('grid6').innerHTML = top.map((x, i) => { const n = Math.max(0, Math.round((new Date(x[5]) - new Date(today)) / 864e5)); const dt = new Date(x[5]).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+      return '<div class="tc rv" style="transition-delay:' + (i * 70) + 'ms"><div class="v">' + fm(x[2]) + '</div><div class="t">' + esc(x[3].length >= 70 ? x[3].replace(/\s+\S*$/, '') + '…' : x[3]) + '</div><div class="b">' + esc(x[4]) + '</div><div class="d"><span>Closes ' + dt + '</span><b>' + (n === 0 ? 'Today' : n + ' days left') + '</b></div></div>'; }).join('');
+    $('grid6').querySelectorAll('.rv').forEach((e) => io.observe(e));
+  } catch (x) {}
   P = d.map((q) => ({ lo: q[0], la: q[1] + (Math.random() - .5) * .04, v: q[2], t: q[3], b: q[4], f: q[5], big: q[2] >= 5e6, h: Math.min(110, Math.sqrt(Math.max(0, q[2])) / 60), r: Math.min(5, 1.3 + Math.sqrt(Math.max(0, q[2])) / 2200) }));
   for (const p of P) { p.lo += (Math.random() - .5) * .06; p.d = (A1 - p.la) / (A1 - A0) * 1.6; }
   $('cnt').textContent = P.length.toLocaleString('en-GB') + ' tenders, placed at the buyer\'s postcode';
