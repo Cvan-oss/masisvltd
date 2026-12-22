@@ -192,7 +192,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
 <p class="lede">The open tenders in your trade, every Monday, free. Win one, and we bring the capital.</p>
 <form class="get" id="get">
 <label class="vh" for="em" style="position:absolute;left:-9999px">Work email</label>
-<input id="hp" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+<input id="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
 <input id="em" type="email" required placeholder="Your work email" autocomplete="email">
 <label for="tr" style="position:absolute;left:-9999px">Trade</label>
 <select id="tr"><option>Construction</option><option>Fire safety</option><option>Roofing</option><option>Electrical</option><option>Highways and civils</option><option>Housing repairs</option><option>Facilities</option></select>
@@ -348,7 +348,7 @@ if (!RM) { const t0 = performance.now(); const tick = (t) => { const k = Math.mi
 // form
 $('get').addEventListener('submit', async (e) => {
   e.preventDefault();
-  if ($('hp').value) return;
+  if ($('hp').checked) return;
   const b = e.target.querySelector('button'); b.disabled = true; b.classList.remove('sent'); b.classList.add('sending'); b.textContent = 'Sending'; $('ok').className = 'ok';
   let ok = false;
   try {
