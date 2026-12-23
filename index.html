@@ -6,13 +6,13 @@
 <title>Masis V</title>
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://masisvltd.com/">
-<meta property="og:title" content="Masis V · Win the contract. We bring the capital.">
-<meta property="og:description" content="Every open UK public tender in your trade, free every Monday. When you win and need cash before the buyer pays, we introduce you to a lender. The lender pays our fee, never you.">
+<meta property="og:title" content="Masis V · We write the bid. We bring the capital.">
+<meta property="og:description" content="We write your UK public tender response to the buyer's own marking scheme and score it before you submit. When you win, we introduce you to a lender for the cash to start.">
 <meta property="og:image" content="https://masisvltd.com/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Every open UK public tender in your trade, free every Monday. When you win and need cash before the buyer pays, we introduce you to a lender.">
+<meta name="description" content="We write your UK public tender response to the buyer's own marking scheme and score it before you submit. When you win, we introduce you to a lender for the cash to start. Every open tender in your trade, free every Monday.">
 <meta name="theme-color" content="#F7F5F0">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -350,6 +350,51 @@ form.hero-get .btn{flex:0 0 auto}
 .fine{margin-top:18px;font-size:14.5px;color:var(--slate);max-width:560px}
 .fine b{color:var(--ink);font-weight:500}
 
+/* bids: quality decides */
+.bids{position:relative;overflow:hidden;padding:120px 0 110px;background:linear-gradient(180deg,var(--ivory) 0%,#F4EFE6 100%)}
+.bgrid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:64px;align-items:center}
+.blede{margin-top:24px;max-width:560px;color:var(--slate);font-size:18px;line-height:1.55}
+.bids .gap li{grid-template-columns:130px 1fr}
+.sbox{margin:0;padding:38px 40px 34px;border-radius:28px}
+.sbox h3{margin-top:14px;font:500 clamp(28px,2.6vw,38px)/1.05 var(--sans);letter-spacing:-.035em}
+.pays h2,.bids h2{text-wrap:balance}
+.sline{margin-top:12px;color:var(--slate);font-size:15.5px}
+.sbars{margin-top:26px;display:grid;gap:16px}
+.sb{display:grid;grid-template-columns:128px minmax(0,1fr) 52px;gap:14px;align-items:center;font-size:14.5px;color:var(--slate)}
+.sb i{position:relative;height:14px;border-radius:99px;background:rgba(21,23,28,.06);overflow:hidden}
+.sb i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);border-radius:99px;background:linear-gradient(90deg,#A9843F,#DCC084);transform:scaleX(0);transform-origin:left;transition:transform 1.6s cubic-bezier(.16,1,.3,1) .3s}
+.sb.lo i::after{background:linear-gradient(90deg,#8C8F96,#B9BCC2)}
+.sbox.in .sb i::after{transform:scaleX(1)}
+.sb b{font:400 22px/1 var(--disp);color:var(--ink);text-align:right}
+.sb.w b{color:var(--gold2)}
+.sbox figcaption{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);color:var(--warm);font-size:13px;line-height:1.5}
+.hstats b{font-size:clamp(42px,3.8vw,60px)}
+.formlab{margin-top:30px;margin-bottom:-14px;font-size:14px;color:var(--gold2);font-weight:500}
+.bidline{margin-top:16px;font-size:15px;color:var(--slate)}
+.bidline a{color:var(--gold2);font-weight:500;border-bottom:1px solid rgba(169,132,63,.45)}
+.won .sc:first-of-type{margin-top:22px}
+.ui .sc b{display:inline;padding:0;margin:0}
+.ui .sc{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px;color:var(--slate)}
+.ui .sc b{color:var(--gold2);font-weight:500;white-space:nowrap}
+.ui .sc.t{border:0;padding-bottom:0;color:var(--ink);font-weight:500}
+.ui .sc.t b{font:400 22px/1 var(--disp);color:var(--ink)}
+.feet{margin-top:34px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2);font-weight:500}
+.feet+.fee{margin-top:12px}
+.fnote{margin-top:16px;color:var(--slate);font-size:14px;line-height:1.55;max-width:560px}
+@media(max-width:900px){
+ .bidline{order:4;margin-top:6px}
+ .formlab{order:3;margin:6px 0 -4px}
+ .bids{padding:84px 0 70px}
+ .bgrid{grid-template-columns:minmax(0,1fr);gap:40px}
+ .blede{font-size:16.5px}
+ .bids .gap li{grid-template-columns:minmax(0,1fr);gap:4px}
+ .sbox{padding:28px 22px 24px}
+ .sb{grid-template-columns:104px minmax(0,1fr) 44px;gap:10px;font-size:13.5px}
+ .sb b{font-size:19px}
+ .bids .btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.sb i::after{transform:none;transition:none}}
+
 /* lenders strip */
 .part{padding:0 0 100px}
 .pbox{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:center;padding:48px 52px;border-radius:28px}
@@ -541,14 +586,15 @@ footer .cols b{display:block;color:#fff;font-weight:500;margin-bottom:6px}
 
 <nav id="nav"><div class="wrap">
 <a class="brand" href="#top" aria-label="Masis V, home"><span>MASIS <i>V</i></span></a>
-<div class="links"><a href="#tenders">Tenders</a><a href="#how">How it works</a><a href="#lenders">Lenders</a><a class="btn" href="#monday">Get my tenders</a></div>
+<div class="links"><a href="#tenders">Tenders</a><a href="#bids">Bids</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a class="btn openbid" href="#bids" aria-haspopup="dialog">Send a tender</a></div>
 </div></nav>
 
 <header class="hero" id="top">
 <div class="wrap">
 <div>
 <h1 class="hi"><span>Win the contract.</span><span>We bring the capital.</span></h1>
-<p class="lede hi d1">Every open UK public tender in your trade, in your inbox every Monday. Free.</p>
+<p class="lede hi d1">We write your tender response and score it before you submit. When you win, we bring the lender.</p>
+<p class="formlab hi d2">Start free: every open tender in your trade, each Monday.</p>
 <form class="get hero-get hi d2" id="get">
 <label for="em" style="position:absolute;left:-9999px">Work email</label>
 <input id="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
@@ -558,7 +604,8 @@ footer .cols b{display:block;color:#fff;font-weight:500;margin-bottom:6px}
 <button class="btn" type="submit">Get my tenders</button>
 </form>
 <div class="ok" id="ok" role="status" aria-live="polite">Thanks. Your first list will land on Monday.</div>
-<ul class="assure hi d3"><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.4l6 2.3v4.7c0 3.9-2.6 6.5-6 8.1-3.4-1.6-6-4.2-6-8.1V4.7z"/><path d="M7.3 10.1l1.9 1.9 3.6-3.9"/></svg>Free</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.6" y="4.6" width="14.8" height="10.8" rx="1.3"/><path d="M3.2 5.6l6.8 5.1 6.8-5.1"/></svg>One email a week</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><ellipse cx="10" cy="5.4" rx="5.9" ry="2.3"/><path d="M4.1 5.4v4.4c0 1.3 2.6 2.3 5.9 2.3s5.9-1 5.9-2.3V5.4"/><path d="M4.1 9.8v4.4c0 1.3 2.6 2.3 5.9 2.3s5.9-1 5.9-2.3V9.8"/></svg>The lender pays our fee</li></ul>
+<ul class="assure hi d3"><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.4l6 2.3v4.7c0 3.9-2.6 6.5-6 8.1-3.4-1.6-6-4.2-6-8.1V4.7z"/><path d="M7.3 10.1l1.9 1.9 3.6-3.9"/></svg>Free</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.6" y="4.6" width="14.8" height="10.8" rx="1.3"/><path d="M3.2 5.6l6.8 5.1 6.8-5.1"/></svg>One email a week</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><ellipse cx="10" cy="5.4" rx="5.9" ry="2.3"/><path d="M4.1 5.4v4.4c0 1.3 2.6 2.3 5.9 2.3s5.9-1 5.9-2.3V5.4"/><path d="M4.1 9.8v4.4c0 1.3 2.6 2.3 5.9 2.3s5.9-1 5.9-2.3V9.8"/></svg>Your trade, your region</li></ul>
+<p class="bidline hi d3">Bidding on one now? <a class="openbid" href="#bids" aria-haspopup="dialog">Send us the tender</a></p>
 </div>
 <div class="stage" id="stage" aria-hidden="true">
 <div class="halo"></div>
@@ -567,13 +614,13 @@ footer .cols b{display:block;color:#fff;font-weight:500;margin-bottom:6px}
 </div></div></div>
 <i class="sheen"></i>
 <div class="chip glass c-a"><small>Contract value</small><b class="num" data-count="2000000" data-sep="1" data-pre="£">£2,000,000</b><span class="meter"><i></i></span><span class="note">Kings Hall refurbishment</span></div>
-<div class="chip glass c-b"><small>Cash gap covered</small><b class="num" data-count="400000" data-sep="1" data-pre="£">£400,000</b><span class="row"><span>Fee to you</span><em>£0</em></span></div>
+<div class="chip glass c-b"><small>Cash gap covered</small><b class="num" data-count="400000" data-sep="1" data-pre="£">£400,000</b><span class="row"><span>Introduction fee</span><em>£0</em></span></div>
 </div>
 <div class="hstats hi d4">
 <div><b class="num" data-count="34.17" data-dec="2" data-pre="£" data-suf="bn">£34.17bn</b><span>in open UK tenders</span></div>
 <div><b class="num" data-count="1330" data-sep="1">1,330</b><span>open tenders</span></div>
-<div><b class="num">£0</b><span>cost to you</span></div>
-<p class="src">Our count, Find a Tender and Contracts Finder, 22 Dec 2026</p>
+<div><b class="num">80%</b><span>can be quality</span></div>
+<p class="src">Our count, Find a Tender and Contracts Finder, 22 Dec 2026. Quality weight: tender documents we read.</p>
 </div>
 </div>
 </header>
@@ -581,7 +628,7 @@ footer .cols b{display:block;color:#fff;font-weight:500;margin-bottom:6px}
 <div class="trust" aria-label="Company facts"><div class="wrap"><ul>
 <li class="glass"><span>Registered in England and Wales, no. 17520754</span></li>
 <li class="glass"><span>London, Covent Garden</span></li>
-<li class="glass"><span>Paid by the lender. <span class="cur">£</span>0 to you.</span></li>
+<li class="glass"><span>Every bid scored before you submit</span></li>
 <li class="glass"><span>Data: Contracts Finder &amp; Find a Tender</span></li>
 </ul></div></div>
 <div class="band" aria-label="Open tenders this week"><div id="band"></div></div>
@@ -627,8 +674,37 @@ footer .cols b{display:block;color:#fff;font-weight:500;margin-bottom:6px}
 <div class="rv"><b class="num" data-count="1330" data-sep="1">1,330</b><p>open tenders</p></div>
 <div class="rv"><b class="num" data-count="449">449</b><p>over £1 million</p></div>
 <div class="rv"><b class="num" data-count="7.75" data-dec="2" data-pre="£" data-suf="bn">£7.75bn</b><p>in building works</p></div>
-<div class="rv g"><b class="num">£0</b><p>cost to you</p></div>
+<div class="rv g"><b class="num">£0</b><p>for your Monday list</p></div>
 </div>
+</div>
+</section>
+
+<section class="bids" id="bids">
+<i class="orb" style="width:520px;height:520px;left:-160px;top:-80px" aria-hidden="true"></i>
+<div class="wrap bgrid">
+<div>
+<p class="kick rv">How buyers score</p>
+<h2 class="rv" style="margin-top:18px">Not just the cheapest.<br><span class="soft">The best written.</span></h2>
+<p class="blede rv">Public buyers publish how they mark. Quality is usually 40 to 70% of the score, sometimes 80%. We write every answer to that scheme, then mark it ourselves before you submit.</p>
+<ol class="gap rv">
+<li><b>The scheme</b>We read how the buyer marks, question by question, and write to it. Every word limit kept.</li>
+<li class="p"><b>Your proof</b>Your contracts, your people, your figures. We draft, you confirm the facts.</li>
+<li><b>The score</b>Our likely mark for every question, before you submit.</li>
+</ol>
+<a class="btn openbid rv" href="#bids" aria-haspopup="dialog" style="margin-top:34px">Send us a tender</a>
+</div>
+<figure class="sbox glass rv">
+<p class="kick">Southwark Council · 10 bids</p>
+<h3>The cheapest bid <span class="soft">finished 8th.</span></h3>
+<p class="sline">A firm of 8 staff beat firms of 20 and 35 on quality.</p>
+<div class="sbars">
+<div class="sb w"><span>Winner, 8 staff</span><i style="--w:64.3%"></i><b>38.6</b></div>
+<div class="sb w"><span>Winner</span><i style="--w:62.7%"></i><b>37.6</b></div>
+<div class="sb w"><span>Winner</span><i style="--w:62.3%"></i><b>37.4</b></div>
+<div class="sb lo"><span>Cheapest bid</span><i style="--w:31.7%"></i><b>19.0</b></div>
+</div>
+<figcaption>Quality score out of 60. Quality was 60% of the mark. Source: London Borough of Southwark, Gateway 2 award report, 21 Dec 2020.</figcaption>
+</figure>
 </div>
 </section>
 
@@ -637,14 +713,14 @@ footer .cols b{display:block;color:#fff;font-weight:500;margin-bottom:6px}
 <div class="wrap">
 <div class="mh">
 <h2 class="rv">From notice to capital.<br><span class="soft">Three moves.</span></h2>
-<div class="cash rv"><b class="num" data-count="400000" data-sep="1" data-pre="£">£400,000</b><span>cash gap covered, £0 fee to you</span></div>
+<div class="cash rv"><b class="num" data-count="400000" data-sep="1" data-pre="£">£400,000</b><span>cash gap covered, introduction paid by the lender</span></div>
 </div>
 </div>
 <div class="wrap">
 <div class="shelf" id="shelf" aria-hidden="true">
 <div class="par" data-par="-0.05"><img class="obj" src="img/flow.webp" srcset="img/flow_s.webp 1000w, img/flow.webp 1800w" sizes="(max-width:900px) 100vw, 1280px" alt="" width="1800" height="764" loading="lazy" decoding="async"></div>
 <i class="lightsweep" id="lsw"></i>
-<span class="lab glass" style="left:24.8%"><i>01</i>Monday, 7am</span><span class="lab glass" style="left:50%"><i>02</i>You win</span><span class="lab glass" style="left:74.4%"><i>03</i>Capital in place</span>
+<span class="lab glass" style="left:24.8%"><i>01</i>Monday, 7am</span><span class="lab glass" style="left:50%"><i>02</i>Your bid</span><span class="lab glass" style="left:74.4%"><i>03</i>Capital in place</span>
 </div>
 <div class="steps3">
 <div class="mv glass rv" data-i="0"><span class="n">01 · Monday, 7am</span><h3>Your tenders land.</h3>
@@ -653,17 +729,22 @@ footer .cols b{display:block;color:#fff;font-weight:500;margin-bottom:6px}
 <div class="li"><b>Kings Hall refurbishment</b><em>£2.0m</em><small>Canterbury · closes 22 Jan</small></div>
 <div class="li"><b>School roofing works</b><em>£250k</em><small>Leicester · closes 22 Jan</small></div></div>
 <p>Only your trade, only your region.</p></div>
-<div class="mv glass rv" data-i="1"><span class="n">02 · You win</span><h3>You bid. You win.</h3>
-<div class="ui won"><svg class="wax" viewBox="0 0 64 64" aria-hidden="true"><use href="#tick"/></svg><small>Awarded</small><b>Kings Hall refurbishment</b><small>Contract value</small><strong class="num" data-count="2000000" data-sep="1" data-pre="£">£2,000,000</strong><div class="tl"><span></span></div><small>Day 1 of 300 · 10 months</small></div>
-<p>The notice, the deadline, the link. Nothing else.</p></div>
+<div class="mv glass rv" data-i="1"><span class="n">02 · Your bid</span><h3>We write it. We score it.</h3>
+<div class="ui won"><svg class="wax" viewBox="0 0 64 64" aria-hidden="true"><use href="#tick"/></svg><small>Scoring report, before you submit</small>
+<div class="sc"><span>Programme of works · 8%</span><b>5/5</b></div>
+<div class="sc"><span>Resources and supply chain · 8%</span><b>5/5</b></div>
+<div class="sc"><span>Sustainability and innovation · 8%</span><b>5/5</b></div>
+<div class="sc"><span>Community benefits · 4%</span><b>5/5</b></div>
+<div class="sc t"><span>Projected quality</span><b>38.4 / 40</b></div></div>
+<p>Example from an open housing tender, Dec 2026. Our mark, once your facts are in.</p></div>
 <div class="mv glass rv" data-i="2"><span class="n">03 · Capital in place</span><h3>We bring the lender.</h3>
-<div class="ui off"><small>Cash gap covered</small><strong class="num" data-count="400000" data-sep="1" data-pre="£">£400,000</strong><div class="row2"><span>Fee to you</span><b>£0</b></div><div class="row2"><span>Paid by</span><b>The lender</b></div><div class="ok2">Introduced</div></div>
+<div class="ui off"><small>Cash gap covered</small><strong class="num" data-count="400000" data-sep="1" data-pre="£">£400,000</strong><div class="row2"><span>Introduction fee</span><b>£0</b></div><div class="row2"><span>Paid by</span><b>The lender</b></div><div class="ok2">Introduced</div></div>
 <p>One reply. We bring the lender to you.</p></div>
 </div>
 </div>
 </section>
 
-<section class="pays" id="lenders">
+<section class="pays" id="pricing">
 <i class="orb" style="width:560px;height:560px;left:-120px;top:10%" aria-hidden="true"></i>
 <div class="wrap">
 <div class="pgrid">
@@ -672,10 +753,18 @@ footer .cols b{display:block;color:#fff;font-weight:500;margin-bottom:6px}
 <div class="rbar"><i class="rhole"></i><div class="rfill" id="rfill"><span>The gap is covered</span></div><i class="k1"></i><i class="k2"></i><i class="k3"></i></div>
 </div>
 <div>
-<p class="kick rv">Who pays us</p>
-<h2 class="rv" style="margin-top:18px">The lender pays.<br><span class="soft">Never you.</span></h2>
+<p class="kick rv">What it costs</p>
+<h2 class="rv" style="margin-top:18px">£1,500 to start.<br><span class="soft">The rest if you win.</span></h2>
+<p class="feet rv">The bid</p>
 <div class="fee rv">
-<div class="g"><small>Fee to you</small><b>£0</b></div>
+<div><small>To start</small><b>£1,500</b></div>
+<div class="g"><small>If you win</small><b>3%</b></div>
+<div><small>If you lose</small><b>£0 more</b></div>
+</div>
+<p class="fnote rv">3% of the contract's first-year value, due on award. If we arrange your start-up funding, you pay it when the loan pays out. On a £2m contract: £1,500, plus £60,000 if you win. Other UK bid writers charge £4,000 to £8,000 a response, win or lose.</p>
+<p class="feet rv">The capital</p>
+<div class="fee rv">
+<div class="g"><small>Introduction fee</small><b>£0</b></div>
 <div><small>Paid by</small><b>The lender</b></div>
 <div><small>What we do</small><b>Introduce</b></div>
 </div>
@@ -698,7 +787,7 @@ footer .cols b{display:block;color:#fff;font-weight:500;margin-bottom:6px}
 <span>Cash you front before the buyer pays</span>
 <big id="gv" class="num">£400,000</big>
 <a class="btn gold" id="ga" href="#calc" aria-haspopup="dialog">Get a lender's offer for £400,000</a>
-<small>No cost to you. The lender pays our fee.</small>
+<small>No introduction fee to you. The lender pays it.</small>
 </div>
 </div>
 </div>
@@ -718,7 +807,7 @@ footer .cols b{display:block;color:#fff;font-weight:500;margin-bottom:6px}
 <button class="btn" type="submit">Show me my tenders</button>
 </form>
 <div class="ok" id="ok2" role="status" aria-live="polite">Thanks. Your first list will land on Monday.</div>
-<p class="fine rv">Free. One email a week. If you take a loan through us, <b>the lender pays our fee, never you.</b></p>
+<p class="fine rv">Free. One email a week. If you take a loan through us, <b>the lender pays our introduction fee, not you.</b></p>
 </div>
 <div class="coin3d rv" id="coin" aria-hidden="true">
 <div class="spin" id="spin"><img class="obj float" src="img/dial.webp" srcset="img/dial_s.webp 560w, img/dial.webp 900w" sizes="(max-width:900px) 300px, 430px" alt="" width="900" height="900" loading="lazy" decoding="async"></div>
@@ -739,8 +828,8 @@ footer .cols b{display:block;color:#fff;font-weight:500;margin-bottom:6px}
 <div class="top"><a class="brand" href="#top" aria-label="Masis V, home"><span>MASIS <i>V</i></span></a><a class="mail" href="mailto:contact@masisvltd.com">contact@masisvltd.com</a></div>
 <div class="cols">
 <div><b>Masis V Ltd</b>Company no. 17520754<br>Registered in England and Wales<br>71-75 Shelton Street, Covent Garden, London WC2H 9JQ</div>
-<div><b>Fee model</b>We introduce businesses to lenders. We do not lend or give financial advice. The lender pays our fee, never you.</div>
-<div><b>Sources</b>Figures: our count of open tenders, Find a Tender and Contracts Finder, 22 Dec 2026.</div>
+<div><b>Fee model</b>Bids: £1,500 to start, plus 3% of the contract's first-year value if you win. Finance: we introduce businesses to lenders. We do not lend or give financial advice. The lender pays our introduction fee.</div>
+<div><b>Sources</b>Figures: our count of open tenders, Find a Tender and Contracts Finder, 22 Dec 2026. Quality weights: tender documents we read. Southwark: Gateway 2 award report, 21 Dec 2020. Bid writer prices: published prices of 15 UK firms, Dec 2026.</div>
 </div>
 </div>
 </footer>
@@ -757,7 +846,22 @@ footer .cols b{display:block;color:#fff;font-weight:500;margin-bottom:6px}
 <button class="btn gold" type="submit">Send my funding request</button>
 </form>
 <div class="ok" id="ok3" role="status" aria-live="polite"></div>
-<p class="fine">We introduce you to a lender. We do not lend or give financial advice. The lender pays our fee, never you.</p>
+<p class="fine">We introduce you to a lender. We do not lend or give financial advice. The lender pays our introduction fee, not you.</p>
+</dialog>
+<dialog class="fund" id="bid" aria-labelledby="bidh">
+<button class="fx" id="bx" type="button" aria-label="Close">×</button>
+<p class="kick">Bid request</p>
+<h3 id="bidh">Send us the tender. <span class="soft">We write the response.</span></h3>
+<form class="fform" id="get4">
+<input id="hp4" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+<label class="fl" for="em4">Work email<input id="em4" type="email" required autocomplete="email" placeholder="you@company.co.uk"></label>
+<label class="fl" for="co4">Company<input id="co4" type="text" required autocomplete="organization" placeholder="Company name"></label>
+<label class="fl" for="tn4">Tender<input id="tn4" type="text" required placeholder="Link or title of the notice"></label>
+<label class="fl" for="dl4">Deadline<input id="dl4" type="text" placeholder="e.g. 29 January"></label>
+<button class="btn gold" type="submit">Send my tender</button>
+</form>
+<div class="ok" id="ok4" role="status" aria-live="polite"></div>
+<p class="fine">We reply by email with what we need. Nothing to pay until you confirm. Then £1,500 to start, and 3% of the first-year value if you win.</p>
 </dialog>
 <div class="mbar" id="mbar"><a class="btn" href="#monday">Get Monday's tenders, free</a></div>
 
@@ -789,6 +893,11 @@ bindForm('get3', '3', 'Send my funding request', () => ({ subject: 'Funding requ
 const fund = $('fund');
 $('ga').addEventListener('click', (e) => { e.preventDefault(); $('amt3').value = $('gv').textContent.replace(/\s/g, ''); $('dur3').value = $('m').value + ' months'; $('ok3').className = 'ok'; if (fund.showModal) fund.showModal(); else fund.setAttribute('open', ''); setTimeout(() => $('em3').focus(), 50); });
 $('fx').addEventListener('click', () => fund.close ? fund.close() : fund.removeAttribute('open'));
+const bid = $('bid');
+document.querySelectorAll('.openbid').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); $('ok4').className = 'ok'; if (bid.showModal) bid.showModal(); else bid.setAttribute('open', ''); setTimeout(() => $('em4').focus(), 50); }));
+$('bx').addEventListener('click', () => bid.close ? bid.close() : bid.removeAttribute('open'));
+bid.addEventListener('click', (e) => { if (e.target === bid) bid.close(); });
+bindForm('get4', '4', 'Send my tender', () => ({ subject: 'Bid request: ' + $('tn4').value + ' (' + ($('co4').value || $('em4').value) + ')', type: 'Bid request', company: $('co4').value, tender: $('tn4').value, deadline: $('dl4').value, message: 'Bid request from the website. Tender: ' + $('tn4').value + '. Deadline: ' + ($('dl4').value || 'not given') + '. Company: ' + $('co4').value + '.' }), 'Received. We will reply by email.');
 fund.addEventListener('click', (e) => { if (e.target === fund) fund.close(); });
 
 // band (real notices, from the current site)
