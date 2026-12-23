@@ -103,7 +103,7 @@ nav.on{background:rgba(247,245,240,.82);backdrop-filter:saturate(1.4) blur(14px)
 .glint::after{transform:rotate(90deg)}
 .stage{grid-column:2;grid-row:1/3}
 .hstats{grid-column:1;grid-row:2;align-self:start;display:flex;flex-wrap:wrap;justify-content:flex-start;gap:16px clamp(28px,3.4vw,52px);margin-top:44px;position:relative}
-.hstats div{text-align:center}
+.hstats div{text-align:left}
 .hstats b{display:block;font-size:clamp(42px,4.2vw,64px);line-height:1}
 .hstats div{padding-top:14px;border-top:1px solid rgba(200,161,90,.6)}
 .hstats span{display:block;margin-top:8px;font-size:14.5px;color:var(--slate)}
@@ -120,7 +120,7 @@ span.cur{display:inline!important;margin:0 .03em 0 0!important;padding:0!importa
 .fund{width:min(560px,calc(100vw - 32px));max-height:calc(100svh - 32px);overflow:auto;padding:40px;border:1px solid rgba(200,161,90,.35);border-radius:28px;background:linear-gradient(160deg,#FFFEFB,#F8F3EA);color:var(--ink);box-shadow:0 60px 120px -40px rgba(40,30,10,.5)}
 .fund::backdrop{background:rgba(21,23,28,.45);backdrop-filter:blur(4px)}
 .fund[open]{animation:okin .45s var(--ease)}
-.fund h3{text-wrap:balance;margin-top:14px;font:400 clamp(30px,3vw,40px)/1.05 var(--serif);letter-spacing:-.01em}
+.fund h3{text-wrap:balance;margin-top:14px;font:500 clamp(28px,2.8vw,38px)/1.05 var(--sans);letter-spacing:-.035em}
 .fx{position:absolute;top:14px;right:14px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(21,23,28,.05);font:300 30px/1 var(--sans);color:var(--slate);cursor:pointer}
 .fform{display:grid;gap:14px;margin-top:26px}
 .fl{display:grid;gap:6px;font-size:13.5px;color:var(--slate)}
@@ -153,10 +153,10 @@ section{position:relative;padding:100px 0}
 /* table section */
 .table{background:radial-gradient(46% 60% at 80% 42%,rgba(200,161,90,.16),rgba(14,17,22,0) 70%),var(--dark);color:#EDE8DE;overflow:hidden;padding:110px 0}
 .table::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(70% 80% at 50% 50%,#000,transparent);mask-image:radial-gradient(70% 80% at 50% 50%,#000,transparent)}
-.table .wrap{position:relative}
+.table .wrap{position:relative;z-index:1}
 .table .soft{color:#8F8B84}
 .table .kick{color:#D9BC7C}.table .kick::before{background:#D9BC7C}
-.ticks{position:absolute;left:0;right:0;bottom:0;width:100%;height:46%;pointer-events:none;opacity:.4}
+.ticks{position:absolute;z-index:0;left:0;right:0;bottom:0;width:100%;height:46%;pointer-events:none;opacity:.4}
 .ticks path{fill:none;stroke-width:1.2;vector-effect:non-scaling-stroke;stroke-dasharray:2400;stroke-dashoffset:2400}
 .table.go .ticks path{animation:draw 4.5s var(--ease) forwards}
 .table.go .ticks path+path{animation-delay:.5s}
@@ -173,7 +173,7 @@ section{position:relative;padding:100px 0}
 .coins{position:relative;aspect-ratio:1/1;max-width:520px;justify-self:center;width:100%}
 .coins .obj{mix-blend-mode:screen;-webkit-mask-image:radial-gradient(closest-side,#000 74%,transparent 100%);mask-image:radial-gradient(closest-side,#000 74%,transparent 100%)}
 .figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:60px}
-.figs div{position:relative;padding:26px 24px 24px;border-radius:22px;background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 30px 50px -30px rgba(0,0,0,.6);overflow:hidden}
+.figs div{position:relative;padding:26px 24px 24px;border-radius:22px;background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.02)),var(--dark);border:1px solid rgba(255,255,255,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 30px 50px -30px rgba(0,0,0,.6);overflow:hidden}
 .figs div::after{content:"";position:absolute;left:24px;right:24px;bottom:16px;height:2px;border-radius:2px;background:linear-gradient(90deg,#D9BC7C,rgba(217,188,124,0));transform:scaleX(0);transform-origin:left;transition:transform 1.6s var(--ease) .4s}
 .figs div.in::after{transform:scaleX(1)}
 .figs b{display:block;font-size:clamp(40px,3.9vw,60px);line-height:1;color:#F4EEE3}
@@ -261,7 +261,7 @@ section{position:relative;padding:100px 0}
 .steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:40px}
 .mv{position:relative;padding:30px;border-radius:var(--r)}
 .mv .n{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2);font-weight:500}
-.mv h3{margin-top:10px;font:400 34px/1.05 var(--serif);letter-spacing:-.01em}
+.mv h3{margin-top:10px;font:500 30px/1.05 var(--sans);letter-spacing:-.035em}
 .mv p{margin-top:16px;color:var(--slate);font-size:15.5px}
 .ui{margin-top:20px;padding:16px 18px;border-radius:18px;background:rgba(255,255,255,.6);box-shadow:inset 0 0 0 1px rgba(200,161,90,.16);font-size:14px}
 .ui .bar{padding-bottom:10px;border-bottom:1px solid var(--line);color:var(--gold2);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase}
@@ -303,7 +303,7 @@ section{position:relative;padding:100px 0}
 .gap ol{margin:0;padding:0}
 .calc{position:relative;margin-top:80px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border-radius:28px;overflow:hidden}
 .calc>div{padding:46px}
-.calc h3{font:400 clamp(32px,3vw,46px)/1.05 var(--serif);letter-spacing:-.01em}
+.calc h3{font:500 clamp(28px,2.8vw,42px)/1.05 var(--sans);letter-spacing:-.035em}
 .f{display:block;margin-top:30px}
 .f span{display:flex;justify-content:space-between;font-size:15px;color:var(--slate)}
 .f output{color:var(--ink);font-weight:500;font-size:18px}
@@ -354,7 +354,7 @@ form.hero-get .btn{flex:0 0 auto}
 .part{padding:0 0 100px}
 .pbox{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:center;padding:48px 52px;border-radius:28px}
 .part{position:relative;overflow:hidden;padding-top:40px}
-.pbox h3{font:400 clamp(28px,2.8vw,40px)/1.1 var(--serif);letter-spacing:-.01em}
+.pbox h3{font:500 clamp(26px,2.5vw,36px)/1.1 var(--sans);letter-spacing:-.035em}
 .pbox p{margin-top:12px;color:var(--slate);font-size:15.5px;max-width:620px}
 
 /* footer */
@@ -514,6 +514,12 @@ footer .cols b{display:block;color:#fff;font-weight:500;margin-bottom:6px}
  footer .cols{grid-template-columns:minmax(0,1fr);gap:22px}
  .mbar{display:block}
 }
+@media(max-width:900px){
+ .stage{aspect-ratio:auto;height:200px;margin-top:10px}
+ .stage .halo{inset:0 18%}
+ .c-a{left:0;top:0}.c-b{right:0;bottom:0}
+ form.get.hero-get{margin-top:16px}
+}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{animation:none!important;transition:none!important}
  .hi,.rv{opacity:1!important;transform:none!important}
@@ -627,7 +633,7 @@ footer .cols b{display:block;color:#fff;font-weight:500;margin-bottom:6px}
 </section>
 
 <section class="moves" id="how">
-<i class="orb" style="width:520px;height:520px;left:-160px;top:40%" aria-hidden="true"></i><i class="orb" style="width:600px;height:600px;right:-200px;bottom:-120px" aria-hidden="true"></i>
+<i class="orb" style="width:600px;height:600px;right:-200px;bottom:-120px" aria-hidden="true"></i>
 <div class="wrap">
 <div class="mh">
 <h2 class="rv">From notice to capital.<br><span class="soft">Three moves.</span></h2>
