@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -633,6 +633,32 @@ a.tc{display:block;color:inherit}
  .ex{padding:16px}
  footer .cols{grid-template-columns:minmax(0,1fr)}
 }
+
+/* countries (vA6) */
+.cty{position:relative;font-size:16px}
+.cty summary{list-style:none;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 16px;border-radius:999px;border:1px solid rgba(21,23,28,.16);background:rgba(255,255,255,.5);cursor:pointer;transition:background .25s,border-color .25s;white-space:nowrap}
+.cty summary::-webkit-details-marker{display:none}
+.cty summary:hover,.cty[open] summary{background:#fff;border-color:rgba(200,161,90,.8)}
+.cty summary:focus-visible,.pick a:focus-visible,.cc:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.cty summary svg{width:10px;height:10px;transition:transform .3s var(--ease)}
+.cty[open] summary svg{transform:rotate(180deg)}
+.cty .sh2{display:none}
+.cty ul{position:absolute;right:0;top:calc(100% + 10px);margin:0;padding:8px;list-style:none;min-width:230px;border-radius:20px;background:#FFFEFB;border:1px solid rgba(200,161,90,.35);box-shadow:0 30px 60px -24px rgba(40,30,10,.4);animation:okin .3s var(--ease)}
+.links .cty li a{display:flex;justify-content:space-between;align-items:center;min-height:46px;padding:0 14px;border-radius:13px}
+.links .cty li a::after{display:none}
+.links .cty li a:hover{background:rgba(200,161,90,.12)}
+.links .cty li a[aria-current]{color:var(--gold2);font-weight:500}
+.cty li small{font:400 13px/1 var(--disp);color:var(--gold2);letter-spacing:.06em}
+footer .cols.c5{grid-template-columns:1.15fr 1.25fr 1.25fr .9fr .8fr}
+@media(max-width:1100px){.links{gap:10px}.links .cty li a{display:flex!important}footer .cols.c5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){
+ .cty summary{min-height:44px;padding:0 13px;font-size:15px}
+ .cty .lg{display:none}.cty .sh2{display:inline}
+ .cty ul{position:fixed;left:16px;right:16px;top:72px}
+ .links .cty li a{min-height:52px;font-size:17px}
+ footer .cols.c5{grid-template-columns:minmax(0,1fr)}
+ footer .sect a{padding:9px 0}
+}
 </style>
 </head>
 <body>
@@ -640,7 +666,7 @@ a.tc{display:block;color:inherit}
 
 <nav id="nav"><div class="wrap">
 <a class="brand" href="../" aria-label="Masis V, home"><span>MASIS <i>V</i></span></a>
-<div class="links"><a href="#score">What buyers score</a><a href="#write">How we write</a><a href="#pricing">Pricing</a><a class="btn openbid" href="#write" aria-haspopup="dialog">Send a tender</a></div>
+<div class="links"><a href="#score">What buyers score</a><a href="#write">How we write</a><a href="#pricing">Pricing</a><details class="cty"><summary aria-label="Choose your country"><span class="lg">United Kingdom</span><span class="sh2">UK</span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.2L5 6.8l3.5-3.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="../uk/" aria-current="page">United Kingdom<small>UK</small></a></li><li><a href="../us/">United States<small>US</small></a></li><li><a href="../australia/">Australia<small>AU</small></a></li><li><a href="../canada/">Canada<small>CA</small></a></li></ul></details><a class="btn openbid" href="#write" aria-haspopup="dialog">Send a tender</a></div>
 </div></nav>
 
 <header class="hero" id="top">
@@ -777,11 +803,12 @@ a.tc{display:block;color:inherit}
 <footer>
 <div class="wrap">
 <div class="top"><a class="brand" href="../" aria-label="Masis V, home"><span>MASIS <i>V</i></span></a><a class="mail" href="mailto:contact@masisvltd.com">contact@masisvltd.com</a></div>
-<div class="cols">
+<div class="cols c5">
 <div><b>Masis V Ltd</b>Company no. 17520754<br>Registered in England and Wales<br>71-75 Shelton Street, Covent Garden, London WC2H 9JQ</div>
 <div><b>Fee model</b>Bids: £1,500 to start, plus 3% of the contract's first-year value if you win. Finance: we introduce businesses to lenders. We do not lend or give financial advice. The lender pays our introduction fee.</div>
 <div><b>Sources</b>Figures: our count of open tenders by main CPV code, Find a Tender and Contracts Finder, 23 Dec 2026. Open notices: Find a Tender, read 23 Dec 2026, value as published. Bid writer prices: published prices of 15 UK firms, Dec 2026.</div>
-<div class="sect"><b>Sectors</b><a href="../">Construction and works</a><a href="../care/" aria-current="page">Care and health</a><a href="../facilities/">Facilities</a><a href="../professional-services/">Professional services</a></div>
+<div class="sect"><b>Sectors</b><a href="../uk/">Construction and works</a><a href="../care/" aria-current="page">Care and health</a><a href="../facilities/">Facilities</a><a href="../professional-services/">Professional services</a></div>
+<div class="sect"><b>Countries</b><a href="../uk/" aria-current="page">United Kingdom</a><a href="../us/">United States</a><a href="../australia/">Australia</a><a href="../canada/">Canada</a></div>
 </div>
 </div>
 </footer>
@@ -820,7 +847,7 @@ const bindForm = (fid, sfx, label, extra, okText) => $(fid).addEventListener('su
   try {
     const ac = new AbortController(); const to = setTimeout(() => ac.abort(), 15000);
     const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', signal: ac.signal, headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify(Object.assign({ access_key: 'ed51afcd-263e-4275-a49b-2e9cb511bb61', subject: 'New sign-up (' + SECTOR + '): ' + $('em' + sfx).value, from_name: 'Masis V website', email: $('em' + sfx).value, trade: $('tr' + sfx) ? $('tr' + sfx).value : '', sector: SECTOR, page: location.pathname, type: 'Monday tenders sign-up', botcheck: '' }, extra ? extra() : {})) });
+      body: JSON.stringify(Object.assign({ access_key: 'ed51afcd-263e-4275-a49b-2e9cb511bb61', subject: 'New sign-up (' + SECTOR + '): ' + $('em' + sfx).value, from_name: 'Masis V website', country: 'United Kingdom', email: $('em' + sfx).value, trade: $('tr' + sfx) ? $('tr' + sfx).value : '', sector: SECTOR, page: location.pathname, type: 'Monday tenders sign-up', botcheck: '' }, extra ? extra() : {})) });
     clearTimeout(to); const j = await r.json().catch(() => ({})); ok = r.ok && j.success === true;
   } catch (x) {}
   const o = $('ok' + sfx); b.classList.remove('sending');
@@ -879,5 +906,6 @@ if (!RM && matchMedia('(pointer:fine)').matches) $('stage').addEventListener('po
 frame();
 }
 </script>
+<script>document.addEventListener('click',(e)=>{const c=document.querySelector('.cty');if(c&&c.open&&!c.contains(e.target))c.open=false});document.addEventListener('keydown',(e)=>{if(e.key==='Escape'){const c=document.querySelector('.cty');if(c)c.open=false}});</script>
 </body>
 </html>
