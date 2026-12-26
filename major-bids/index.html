@@ -19,7 +19,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Outfit:wght@200;300;400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
-<link rel="preload" as="image" type="image/webp" imagesrcset="../img/bars_light_s.webp 800w, ../img/bars_light.webp 1400w" imagesizes="(max-width:900px) 92vw, 760px">
 <style>
 .serif{font-family:var(--serif);font-weight:400!important;letter-spacing:-.01em!important}
 .num{font-family:var(--disp);font-weight:300!important;letter-spacing:-.03em!important;font-variant-numeric:tabular-nums}
@@ -779,45 +778,197 @@ footer .cols a.s{border-bottom:1px solid rgba(217,188,124,.4)}
 }
 </style>
 <meta name="msvalidate.01" content="721E59211278E6752569C92987F41431" />
-<style>h1,h2,h3{text-wrap:balance}</style>
+<style>h1,h2,h3{text-wrap:balance}
+/* ===== Major bids V2 ===== */
+.mj .hero{display:block;min-height:0;padding:128px 0 30px;overflow:hidden;background:radial-gradient(56% 34% at 62% 58%,#FFFAEC 0%,rgba(244,233,208,.62) 45%,rgba(247,245,240,0) 78%),linear-gradient(180deg,#F3EFE7 0%,var(--ivory) 100%)}
+.mj .hero .wrap{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:20px 56px;align-items:end}
+.mj .hero h1{font-size:clamp(52px,5.9vw,88px);line-height:.96;letter-spacing:-.045em;margin-top:22px;max-width:none}
+.mj .hero h1 span{white-space:nowrap}
+.mj .hero .lede{margin:0;max-width:430px;font-size:19px;line-height:1.5}
+.mj .hero .cta{margin-top:26px}
+.scene{position:relative;width:min(100%,1720px);margin:14px auto 0}
+.scene .par{position:relative;transform:none!important}
+.scene img{mix-blend-mode:multiply;display:block;width:100%;height:auto}
+.tg{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;gap:4px;padding-bottom:10px;white-space:nowrap}
+.tg small{font:500 14px/1 var(--sans);color:var(--slate)}
+.tg b{font:400 clamp(26px,2.5vw,42px)/1 Outfit,sans-serif;letter-spacing:-.03em;color:var(--ink)}
+.tg i{font-style:normal;font-size:.5em;color:var(--slate);letter-spacing:0}
+.tg.low b{color:#9A6A12}
+.stot{position:absolute;left:max(32px,calc((100% - 1216px)/2));top:36%;max-width:230px}
+.stot small{display:block;font:400 16px/1.4 var(--sans);color:var(--slate)}
+.stot b{display:block;font:300 clamp(60px,6.4vw,104px)/1 Outfit,sans-serif;letter-spacing:-.05em;margin:8px 0 10px}
+.stot b i{font-style:normal;font-size:.32em;letter-spacing:0;color:var(--slate)}
+.mj section{border:0}
+.mjs{padding:96px 0;background:var(--ivory)}
+.mjs h2{font-size:clamp(42px,5vw,76px);line-height:1;letter-spacing:-.04em}
+.mjs .itx{max-width:620px;margin:22px 0 0;font:400 19px/1.55 var(--sans);color:var(--slate)}
+.rpt{margin-top:56px;border-radius:28px;background:#FFFEFB;box-shadow:0 0 0 1px rgba(200,161,90,.14),0 60px 120px -50px rgba(120,90,30,.38),0 14px 34px -20px rgba(120,90,30,.2);overflow:hidden}
+.rh{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;padding:38px 48px 30px}
+.rh b{font:500 26px/1.2 var(--sans);letter-spacing:-.02em;display:block}
+.rh small{font:400 16px/1.5 var(--sans);color:var(--slate)}
+.rh .t{font:300 58px/1 Outfit,sans-serif;letter-spacing:-.04em;white-space:nowrap}
+.rh .t i{font-style:normal;font-size:.4em;color:var(--slate);letter-spacing:0}
+.rg{display:grid;grid-template-columns:430px minmax(0,1fr)}
+.ix{background:linear-gradient(180deg,#FBF6EA,#FDFBF5);padding:26px 24px 34px 32px}
+.ix p{display:flex;justify-content:space-between;margin:0 0 8px;padding:0 16px;font:400 15px/1.3 var(--sans);color:var(--slate)}
+.ix ol{list-style:none;margin:0;padding:0}
+.ix li{display:grid;grid-template-columns:30px 1fr 64px 40px 46px;gap:10px;align-items:center;padding:15px 16px;border-radius:16px;font:400 16px/1.25 var(--sans)}
+.ix li.on{background:#fff;box-shadow:0 14px 30px -18px rgba(120,90,30,.5),0 0 0 1px rgba(200,161,90,.35)}
+.ix .q{color:var(--slate);font-size:15px}.ix .n small{display:block;font-size:14px;color:var(--slate);margin-top:3px}
+.ix .br{height:8px;border-radius:9px;background:rgba(200,161,90,.18);overflow:hidden}.ix .br i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#E3A93C,#C98512)}
+.ix .m,.ix .l{font:400 18px/1 Outfit,sans-serif;text-align:right}.ix .m i{font-style:normal;font-size:.7em;color:var(--slate)}.ix .l{color:#9A6A12}
+.st1{margin:22px 16px 0;padding-top:20px;background:linear-gradient(90deg,rgba(200,161,90,.5),rgba(200,161,90,0)) top/100% 1px no-repeat;font:400 16px/1.5 var(--sans);color:var(--slate)}.st1 b{display:block;font-weight:500;font-size:19px;color:var(--ink);letter-spacing:-.01em}
+.rpg{padding:34px 48px 48px}
+.rpg h3{font:500 15px/1.3 var(--sans);color:var(--slate);margin:0 0 10px}
+.rpg .ask{font:500 23px/1.4 var(--sans);letter-spacing:-.015em;margin:0 0 32px;max-width:640px}
+.blk{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:28px;align-items:start}
+.blk .tx{font:400 26px/1.5 'Instrument Serif',serif;margin:0;color:var(--ink)}
+.blk .sc{font:300 56px/1 Outfit,sans-serif;letter-spacing:-.05em;text-align:right}.blk .sc i{font-style:normal;font-size:.4em;color:var(--slate);letter-spacing:0}
+.blk mark{background:linear-gradient(180deg,transparent 12%,#F8DFA6 12%,#F8DFA6 90%,transparent 90%);color:inherit;padding:0 3px}
+.blk sup{font:600 13px/1 var(--sans);color:#8A5D0C;margin-left:2px}
+.wyl{list-style:none;margin:24px 0 34px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.wyl li{font:400 16px/1.45 var(--sans);color:var(--slate)}.wyl b{display:block;color:var(--ink);font-weight:500;margin-bottom:3px}
+.fxb{border-radius:20px;background:linear-gradient(150deg,#FFF8E6,#FCF1D6);padding:28px 30px}
+.fxb .sc{color:#8A5D0C}
+.nx{margin:20px 0 0;font:400 16px/1.5 var(--sans);color:#4A4F58}
+.nx b{font-weight:500;color:var(--ink)}
+.rn{margin:22px 0 0;font:400 16px/1.5 var(--sans);color:var(--slate)}
+.stp{list-style:none;margin:60px 0 0;padding:0}
+.stp li{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:baseline;padding:30px 0}
+.stp li+li{background:linear-gradient(90deg,rgba(200,161,90,.45),rgba(200,161,90,0)) top/100% 1px no-repeat}
+.stp em{font:500 16px/1 var(--sans);font-style:normal;color:#8A6420}
+.stp b{font:500 clamp(24px,2.4vw,34px)/1.15 var(--sans);letter-spacing:-.03em}
+.stp p{margin:0;font:400 18px/1.55 var(--sans);color:var(--slate)}
+.prv{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;margin-top:54px}
+.prv>div{padding:44px 46px;border-radius:28px}
+.prv dl{margin:0;display:grid;gap:28px}.prv dt{font:500 22px/1.25 var(--sans);letter-spacing:-.02em}.prv dd{margin:7px 0 0;font:400 17px/1.55 var(--sans);color:var(--slate)}
+.drc{display:flex;flex-direction:column;justify-content:space-between;gap:60px;background:radial-gradient(90% 70% at 100% 0%,#FBE3AE,rgba(251,227,174,0) 70%),linear-gradient(160deg,#FFFDF7,#F8EFDB);box-shadow:0 40px 90px -50px rgba(120,90,30,.45)}
+.drc strong{display:block;font:400 clamp(52px,5vw,76px)/.95 'Instrument Serif',serif;letter-spacing:-.02em}
+.drc span{display:block;margin-top:14px;font:400 18px/1.4 var(--sans);color:#4A4F58}
+.drc p{margin:0;font:400 18px/1.55 var(--sans);color:#4A4F58}
+@media(min-width:901px){.mj .off2>p:not(.kick):not(.terms){min-height:3em}}
+.mj .dn{font-size:15px}
+@media(max-width:1100px){.rg{grid-template-columns:1fr}.ix li{grid-template-columns:30px 1fr 100px 44px 50px}}
+@media(max-width:900px){
+.mj .hero{padding:96px 0 0}.mj .hero .wrap{display:block}
+.mj .hero h1{font-size:clamp(46px,13.4vw,64px);margin:16px 0 20px}.mj .hero h1 span{white-space:normal}
+.mj .hero .lede{font-size:18px}.mj .hero .cta{margin-top:22px}
+.scene{margin-top:44px}.tg{left:var(--xm);top:15.5%;padding-bottom:7px}.tg small{font-size:14px}.tg b{font-size:24px}
+.stot{position:static;max-width:none;padding:0 20px;display:grid;grid-template-columns:auto 1fr;gap:2px 20px;align-items:center;margin-top:-6px}.stot b{font-size:58px;margin:0;grid-row:1/3}.stot small{font-size:16px}
+.mjs{padding:76px 0}.mjs h2{font-size:clamp(38px,11vw,52px)}.mjs .itx{font-size:18px}
+.rpt{margin:36px -8px 0;border-radius:22px}.rh{padding:26px 22px 22px;align-items:center}.rh b{font-size:21px}.rh .t{font-size:42px}
+.ix{padding:18px 8px 22px}.ix p{padding:0 12px}.ix li{grid-template-columns:26px 1fr 44px 46px;padding:12px;gap:8px}.ix .br{display:none}
+.rpg{padding:28px 22px 28px}.rpg .ask{font-size:20px;margin-bottom:26px}
+.blk{grid-template-columns:1fr;gap:12px}.blk .sc{order:-1;text-align:left;font-size:46px}.blk .tx{font-size:23px;line-height:1.45}
+.wyl{grid-template-columns:1fr;gap:14px}.fxb{margin:0 -8px;padding:22px 20px}
+.stp{margin-top:34px}.stp li{grid-template-columns:1fr;gap:10px;padding:24px 0}
+.prv{grid-template-columns:1fr;margin-top:34px}.prv>div{padding:28px 24px}.mj .send .coin3d{order:2;margin:6px auto 0;max-width:240px}.mj .send{padding-bottom:50px}.mjs{padding:62px 0}.mj footer ul,.mj footer .cty{columns:2}.drc{gap:34px}
+}
+/* ===== Mouvement (etat final = page fixe validee ; .anim n'existe qu'avec JS et sans mouvement reduit) ===== */
+.scene img{mix-blend-mode:normal}
+.fl{position:relative;isolation:isolate;mix-blend-mode:multiply}
+.fl picture{display:block}
+.fl .vd,.fl .ly{position:absolute;inset:0}
+.fl .vd{display:none}
+.anim .fl .vd{display:block}
+.anim .fl .fu{opacity:0}
+.anim .fl.done .fu{opacity:1;transition:opacity .7s ease}
+.fl .fu{position:relative}
+.fl .om{opacity:0;-webkit-mask:linear-gradient(180deg,transparent 79%,#000 88%);mask:linear-gradient(180deg,transparent 79%,#000 88%)}
+.tg{transition:opacity .6s cubic-bezier(.22,1,.36,1),translate .8s cubic-bezier(.22,1,.36,1),filter .6s ease}
+.anim .tg:not(.vu){opacity:0;translate:0 12px;filter:blur(6px)}
+.stot b span{display:inline-block}
+.ix li{position:relative;isolation:isolate}
+.ix li.on{background:none;box-shadow:none}
+.ix li.on::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:16px;background:#fff;box-shadow:0 14px 30px -18px rgba(120,90,30,.5),0 0 0 1px rgba(200,161,90,.35);transition:opacity .7s ease .95s,transform .9s cubic-bezier(.22,1,.36,1) .95s}
+.ix .br i{transform-origin:0 50%;transition:transform 1.1s cubic-bezier(.22,1,.36,1) calc(var(--i)*90ms + .15s)}
+.ix .l,.ix .m{transition:opacity .6s ease calc(var(--i)*90ms + .45s)}
+.st1{transition:opacity .8s ease 1.2s}
+.anim .ix:not(.vu) .br i{transform:scaleX(0)}
+.anim .ix:not(.vu) .l,.anim .ix:not(.vu) .m,.anim .ix:not(.vu) .st1{opacity:0}
+.anim .ix:not(.vu) li.on::before{opacity:0;transform:scale(.96)}
+.blk mark{background:linear-gradient(#F8DFA6,#F8DFA6) 0 58%/100% 80% no-repeat;transition:background-size .7s cubic-bezier(.22,1,.36,1)}
+.wyl li{transition:opacity .6s ease,translate .8s cubic-bezier(.22,1,.36,1)}
+.anim .dr:not(.v1) .k1 mark,.anim .dr:not(.v2) .k2 mark,.anim .dr:not(.v3) .k3 mark{background-size:0 80%}
+.anim .dr:not(.v1) .wyl li:nth-child(1),.anim .dr:not(.v2) .wyl li:nth-child(2),.anim .dr:not(.v3) .wyl li:nth-child(3){opacity:0;translate:0 10px}
+.fxb{transition:opacity .8s ease,transform 1s cubic-bezier(.22,1,.36,1)}
+.anim .fxb:not(.vu){opacity:0;transform:translateY(26px) scale(.985)}
+.nx{transition:opacity .7s ease .9s}
+.anim .fxb:not(.vu) .nx{opacity:0}
+.stp li{position:relative}
+.stp li+li{background:none}
+.stp li+li::before{content:"";position:absolute;left:0;top:0;width:100%;height:1px;background:linear-gradient(90deg,rgba(200,161,90,.6),rgba(200,161,90,0));transform-origin:0 50%;transition:transform 1.3s cubic-bezier(.22,1,.36,1) .1s}
+.stp b,.stp p{transition:opacity .8s ease,translate 1s cubic-bezier(.22,1,.36,1)}.stp b{transition-delay:.12s}.stp p{transition-delay:.26s}
+.anim .stp li:not(.in)::before{transform:scaleX(0)}
+.anim .stp li:not(.in) b,.anim .stp li:not(.in) p{opacity:0;translate:14px 0}
+/* Pied de page : le creme descend dans le noir, sans coupure */
+.mj footer{padding-top:250px;background:linear-gradient(180deg,var(--ivory) 0,#EFE6D4 34px,#D3BE98 76px,#8F7750 122px,#4A3E2C 164px,#1F1C18 204px,var(--ink) 240px)}
+@media(max-width:900px){.mj footer{padding-top:190px;background:linear-gradient(180deg,var(--ivory) 0,#EFE6D4 26px,#D3BE98 58px,#8F7750 92px,#4A3E2C 124px,#1F1C18 154px,var(--ink) 182px)}
+.ix li.on::before{border-radius:14px}}
+/* Apparitions plus vives : jamais d'ecran vide en defilant vite ou en arrivant par un lien */
+.mj .rv{transition-duration:.8s,.9s,.7s;transition-delay:0s!important}
+.vite .mj *,.vite .mj *::before{transition-duration:.18s!important;transition-delay:0s!important}
+#pts{transition:opacity .7s ease}.anim .stot:not(.vu) #pts{opacity:0}
+/* Contraste */
+.mj .soft{color:#81766A}.mj .kick{color:#86662A}
+.cty .mn{display:none}
+@media(max-width:1100px){.cty .lg{display:none}.cty .sh2{display:inline}.cty .mn{display:block}.cty .mn+li:not(.mn){border-top:1px solid var(--line)}}
+html{--gold2:#80601F}
+.ix li>:last-child{color:#80601F}
+html.vite{scroll-behavior:auto}html.vite .mj .rv{opacity:1;transform:none;filter:none}
+#tot{text-align:right}
+</style>
+<noscript><style>.rv,.hi{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
 </head>
 <body class="mj">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="lgT" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2B313B"/><stop offset="1" stop-color="#0E1116"/></linearGradient><linearGradient id="lgG" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#A9843F"/><stop offset=".55" stop-color="#DCC084"/><stop offset="1" stop-color="#F8EBC8"/></linearGradient><symbol id="mv" viewBox="0 0 64 64"><rect x="1" y="1" width="62" height="62" rx="19" fill="url(#lgT)"/><path d="M1 21A20 20 0 0 1 21 1h22a20 20 0 0 1 20 20v3C44 15 20 15 1 27z" fill="#fff" fill-opacity=".08"/><rect x="1.5" y="1.5" width="61" height="61" rx="18.5" fill="none" stroke="#fff" stroke-opacity=".16"/><path d="M17 16.5L30.5 46.5Q37 30.5 46.5 13" fill="none" stroke="url(#lgG)" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="47" cy="12.6" r="4.3" fill="#F8EBC8"/></symbol><symbol id="tick" viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="url(#lgG)"/><path d="M20 33l8 8 16-18" fill="none" stroke="#15171C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
 
 <nav id="nav"><div class="wrap">
 <a class="brand" href="../" aria-label="Masis V, home"><span>MASIS <i>V</i></span></a>
-<div class="links"><a href="#points">What decides</a><a href="#work">Two ways to work</a><a href="../winning-bid-scores/">Award scores</a><details class="cty"><summary aria-label="Choose your country"><span class="lg">Your country</span><span class="sh2">Country</span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.2L5 6.8l3.5-3.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="../uk/">United Kingdom<small>UK</small></a></li><li><a href="../us/">United States<small>US</small></a></li><li><a href="../australia/">Australia<small>AU</small></a></li><li><a href="../canada/">Canada<small>CA</small></a></li></ul></details><a class="btn openbid" href="#send" aria-haspopup="dialog">Request terms</a></div>
+<div class="links"><a href="#report">Sample report</a><a href="#work">Two ways to work</a><a href="../winning-bid-scores/">Award scores</a><details class="cty"><summary aria-label="Menu and countries"><span class="lg">Your country</span><span class="sh2">Menu</span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.2L5 6.8l3.5-3.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li class="mn"><a href="#report">Sample report</a></li><li class="mn"><a href="#work">Two ways to work</a></li><li class="mn"><a href="../winning-bid-scores/">Award scores</a></li><li><a href="../uk/">United Kingdom<small>UK</small></a></li><li><a href="../us/">United States<small>US</small></a></li><li><a href="../australia/">Australia<small>AU</small></a></li><li><a href="../canada/">Canada<small>CA</small></a></li></ul></details><a class="btn openbid" href="#send" aria-haspopup="dialog">Request terms</a></div>
 </div></nav>
 
+<script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&'IntersectionObserver' in window)document.documentElement.classList.add('anim');if(location.hash.length>1)document.documentElement.classList.add('vite')</script>
 <header class="hero" id="top"><div class="wrap">
-<div>
-<p class="kick hi">Major bids · £10 million and above</p>
-<h1 class="hi">Know your score before the panel does.</h1>
-<p class="lede hi d1">Your team writes the bid. We mark every answer against the buyer's own scheme, and show you where the points are being lost.</p>
-<div class="cta hi d2"><a class="btn openbid" href="#send" aria-haspopup="dialog">Request terms</a><a class="btn ghost" href="#work">See how it works</a></div>
+<div><p class="kick hi">Major bids · £10 million and above</p>
+<h1 class="hi"><span>Know your score</span><span>before the panel does.</span></h1></div>
+<div><p class="lede hi d1">Your team writes the bid. We mark every answer against the buyer’s own scheme, and show you where the points are being lost.</p>
+<div class="cta hi d2"><a class="btn openbid" href="#send" aria-haspopup="dialog">Request terms</a><a class="btn ghost" href="#report">Open a sample report</a></div></div>
 </div>
-<div class="stage" id="stage" aria-hidden="true"><div class="halo"></div>
-<div class="pic hi d2"><div class="par" id="par"><div class="float" style="position:absolute;inset:0"><img class="obj" src="../img/bars_light.webp" srcset="../img/bars_light_s.webp 800w, ../img/bars_light.webp 1400w" sizes="(max-width:900px) 92vw, 760px" alt="" fetchpriority="high"></div></div></div>
-</div>
-</div></header>
-
-<div class="trust" aria-label="Our terms of work"><div class="wrap"><ul>
-<li class="glass"><span>One bidder per tender</span></li><li class="glass"><span>Confidential from the first email</span></li><li class="glass"><span>We never contact the buyer</span></li><li class="glass"><span>Company no. 17520754, London</span></li>
-</ul></div></div>
-
+<div class="scene" id="stage"><div class="par" id="par"><div class="fl"><picture class="vd"><source media="(max-width:900px)" srcset="../img/answers_m_vide.webp"><img src="../img/answers_vide.webp" srcset="../img/answers_vide_s.webp 1400w, ../img/answers_vide.webp 2400w" sizes="100vw" width="2400" height="1086" alt="" fetchpriority="high"></picture><picture class="fu"><source media="(max-width:900px)" srcset="../img/answers_m.webp"><img src="../img/answers.webp" srcset="../img/answers_s.webp 1400w, ../img/answers.webp 2400w" sizes="100vw" width="2400" height="1086" alt="Six glass columns, each filled to the mark its answer would earn" fetchpriority="high"></picture></div><span class="tg" style="--x:33%;--y:15%;--xm:18%"><small>Q1</small><b>4<i>/5</i></b></span><span class="tg" style="--x:42.2%;--y:14.5%;--xm:30.9%"><small>Q2</small><b>3<i>/5</i></b></span><span class="tg" style="--x:51.9%;--y:13.2%;--xm:43.7%"><small>Q3</small><b>4<i>/5</i></b></span><span class="tg low" style="--x:63.5%;--y:12.9%;--xm:56.4%"><small>Q4</small><b>2<i>/5</i></b></span><span class="tg" style="--x:74.9%;--y:12%;--xm:69.3%"><small>Q5</small><b>5<i>/5</i></b></span><span class="tg" style="--x:86.7%;--y:11%;--xm:82.1%"><small>Q6</small><b>3<i>/5</i></b></span></div>
+<div class="stot"><small>Sample bid.<br>Six answers, marked.</small><b><span id="tot">41</span><i> / 60</i></b><small id="pts">Weighted score.<br>19 points still to win.</small></div></div>
+</header>
+<section class="mjs" id="report"><div class="wrap">
+<div class="sech"><p class="kick rv">The scoring report</p><h2 class="rv" style="margin-top:18px">Every point lost.<br><span class="soft">And what it takes to win it back.</span></h2></div>
+<p class="itx rv">This is the document you receive. Here it is open at the answer that costs this bid the most.</p>
+<div class="rpt rv">
+<div class="rh"><div><b>Scoring report</b><small>Sample by Masis&nbsp;V</small></div><div class="t">41<i> / 60</i></div></div>
+<div class="rg">
+<div class="ix"><p><span>Question</span><span>Points lost</span></p><ol><li class="" style="--i:0"><span class="q">Q1</span><span class="n">Delivery method<small>15 points</small></span><span class="br"><i style="width:80%"></i></span><span class="m">4<i>/5</i></span><span class="l">−3.0</span></li><li class="" style="--i:1"><span class="q">Q2</span><span class="n">Mobilisation<small>10 points</small></span><span class="br"><i style="width:60%"></i></span><span class="m">3<i>/5</i></span><span class="l">−4.0</span></li><li class="" style="--i:2"><span class="q">Q3</span><span class="n">Team and resources<small>10 points</small></span><span class="br"><i style="width:80%"></i></span><span class="m">4<i>/5</i></span><span class="l">−2.0</span></li><li class="on" style="--i:3"><span class="q">Q4</span><span class="n">Social value<small>10 points</small></span><span class="br"><i style="width:40%"></i></span><span class="m">2<i>/5</i></span><span class="l">−6.0</span></li><li class="" style="--i:4"><span class="q">Q5</span><span class="n">Health and safety<small>5 points</small></span><span class="br"><i style="width:100%"></i></span><span class="m">5<i>/5</i></span><span class="l">0</span></li><li class="" style="--i:5"><span class="q">Q6</span><span class="n">Contract management<small>10 points</small></span><span class="br"><i style="width:60%"></i></span><span class="m">3<i>/5</i></span><span class="l">−4.0</span></li></ol><div class="st1"><b>Start with Q4, Q2 and Q6.</b>They hold 14 of the 19 points lost.</div></div>
+<div class="rpg">
+<h3>Question 4, social value</h3>
+<p class="ask">“How will you create jobs for local people during the contract? State how each commitment will be measured.”</p>
+<h3>The draft</h3>
+<div class="dr"><div class="blk"><p class="tx">We are <span class="k1"><mark>passionate about local communities</mark><sup>1</sup></span> and will recruit locally <span class="k2"><mark>wherever possible</mark><sup>2</sup></span>. We have <span class="k3"><mark>strong links</mark><sup>3</sup></span> with colleges and charities across the area.</p><div class="sc">2<i>/5</i></div></div>
+<ol class="wyl"><li><b>1. No commitment</b>The panel cannot score a feeling.</li><li><b>2. No number</b>Nothing to measure, so half the question is unanswered.</li><li><b>3. No proof</b>No college is named, and no result is given.</li></ol></div>
+<div class="fxb"><h3>The correction</h3>
+<div class="blk"><p class="tx">We will hire 24 local residents over the four-year contract: 8 apprentices and 16 full-time staff, 10 of them by month six. Every vacancy opens first to the two colleges and the job centre named in Annex B. Our HR manager reports the count to you each quarter. If we are behind at month six, a second intake opens in month seven.</p><div class="sc"><span id="n4">4</span><i>/5</i></div></div>
+<p class="nx"><b>Worth 4 points: 41 becomes 45.</b> For a 5, add a past contract where you did this, with the result.</p></div>
+</div></div></div>
+<p class="rn rv">The buyer, the bid and every figure in this sample are invented. In your report, the marks are our estimate, and you confirm each commitment before it goes in.</p>
+</div></section>
 <section class="ccs" id="points"><div class="wrap">
-<div class="sech"><p class="kick rv">What decides</p><h2 class="rv" style="margin-top:18px">Cut the price, or fix the answers.<br><span class="soft">One of them pays.</span></h2></div>
+<div class="sech"><p class="kick rv">What decides</p><h2 class="rv" style="margin-top:18px">£100,000 cheaper.<br><span class="soft">Eighth out of ten.</span></h2></div>
 <div class="pt">
-<div class="da glass rv"><small>£100,000 off the price</small><b>+1.4</b><p>points. The cheapest bid was £100,089 below the winner. It earned 1.4 points more on price.</p></div>
+<div class="da glass rv"><small>£100,000 off the price</small><b>+1.4</b><p>points. The cheapest bid was £100,089 below the winner. It earned 1.4 points more on price, because half the price points went to the bid closest to the average.</p></div>
 <div class="da top glass rv"><small>Weaker written answers</small><b>−18.6</b><p>points. The same bid lost this much to the winner on quality. It finished 8th of 10.</p></div>
 </div>
-<p class="dn rv">Southwark Council, ten bids, quality 60% and price 40%. Source: Gateway 2 award report, 21 December 2020. Masis V did not work on these bids. <a href="../winning-bid-scores/" style="text-decoration:underline;text-underline-offset:3px">See all ten scores</a></p>
+<p class="dn rv">Southwark Council, ten bids, quality 60% and price 40%. The winning price was £343,152. Every buyer sets its own formula: we read yours first. Source: Gateway 2 award report, 21 December 2020. Masis V did not work on these bids. <a href="../winning-bid-scores/" style="text-decoration:underline;text-underline-offset:3px">See all ten scores</a></p>
 </div></section>
-
 <section class="bids" id="work"><div class="wrap">
 <div class="sech"><p class="kick rv">Two ways to work</p><h2 class="rv" style="margin-top:18px">Your team writes.<br><span class="soft">Or we do.</span></h2></div>
 <div class="two2">
-<div class="off2 glass rv"><p class="kick">Independent review</p><h3>A second panel, before the buyer's.</h3><p>For companies with a bid team. You send the tender pack and your draft.</p>
+<div class="off2 glass rv"><p class="kick">Independent review</p><h3>A second panel, before the buyer’s.</h3><p>For companies with a bid team. You send the tender pack and your draft.</p>
 <ol class="gl"><li><b>01</b><span>A mark for every answer, with the reason.</span></li><li><b>02</b><span>The lost points, ranked by what they weigh.</span></li><li><b>03</b><span>New wording for the weakest answers.</span></li></ol>
 <p class="terms">Terms on request.</p></div>
 <div class="off2 glass rv"><p class="kick">Full response</p><h3>Every quality answer, written and marked.</h3><p>For companies that want the whole response off their desk.</p>
@@ -825,15 +976,30 @@ footer .cols a.s{border-bottom:1px solid rgba(217,188,124,.4)}
 <p class="terms">Terms on request.</p></div>
 </div>
 </div></section>
-
-<section class="never" id="never"><div class="wrap"><div class="pbox glass rv">
-<h2>Your bid stays<br><span class="soft">your bid.</span></h2>
-<div><p>We work for one bidder per tender. Client names, drafts and prices stay confidential, during the tender and after it.</p><p>You submit. You ask the questions. We never contact the buyer.</p><p><b style="color:var(--ink,#14161c);font-weight:600">Sevan Louis, Director of Masis V,</b> agrees the terms and signs the contract.</p></div>
+<section class="mjs" id="steps"><div class="wrap">
+<div class="sech"><p class="kick rv">How it runs</p><h2 class="rv" style="margin-top:18px">You approve every line.<br><span class="soft">You submit.</span></h2></div>
+<ol class="stp">
+<li class="rv"><em>You</em><b>Send the notice link and the deadline.</b><p>Nothing confidential yet. Keep your draft.</p></li>
+<li class="rv"><em>Masis V</em><b>Sign the confidentiality agreement.</b><p>Our director signs it before you send a page. The fee and the delivery date come with it, in writing.</p></li>
+<li class="rv"><em>You</em><b>Send the tender pack.</b><p>With your draft for a review, or without one if we write the response. Work starts once you have accepted the terms.</p></li>
+<li class="rv"><em>Masis V</em><b>Mark every answer.</b><p>We use the buyer’s own criteria, weights and scale, taken from the tender pack. Each mark quotes the line that earned it or lost it. You receive the scoring report.</p></li>
+<li class="rv"><em>You</em><b>Accept, change or refuse each correction.</b><p>Your team has the last word on every line, then submits the bid.</p></li>
+</ol></div></section>
+<section class="mjs" id="never"><div class="wrap">
+<div class="sech"><p class="kick rv">Confidentiality</p><h2 class="rv" style="margin-top:18px">Your bid stays<br><span class="soft">your bid.</span></h2></div>
+<div class="prv">
+<div class="glass rv"><dl>
+<div><dt>One bidder per tender</dt><dd>Once we have signed with you, we turn down every other bidder on that tender.</dd></div>
+<div><dt>Signed before you send</dt><dd>The confidentiality agreement comes first. Your draft comes after. We do not ask for your prices.</dd></div>
+<div><dt>Never named</dt><dd>We do not publish client names or the bids we work on, during the tender or after it.</dd></div>
+<div><dt>No contact with the buyer</dt><dd>No call, no email, no meeting. You ask the questions, through the buyer’s own route.</dd></div>
+</dl></div>
+<div class="drc rv"><div><strong>Sevan<br>Louis</strong><span>Director, Masis V</span></div><p>Agrees the terms with you. Signs the confidentiality agreement and the contract.<br><br>Masis V Ltd, company no. 17520754, Covent Garden, London.</p></div>
 </div></div></section>
-
+<!-- Reserve : premier contrat gagne (note prevue, note recue, resultat). Rien d'affiche tant qu'il n'existe pas. -->
 <section class="monday send" id="send"><div class="wrap mgrid">
 <div><p class="kick rv">Start here</p><h2 class="rv" style="margin-top:18px"><span>Send us the tender.</span><span class="soft">We reply with terms.</span></h2>
-<p class="blede rv">The notice link and the deadline are enough. Keep your draft until the terms are agreed.</p>
+<p class="blede rv">The notice link and the deadline are enough. Keep your draft until the confidentiality agreement is signed.</p>
 <div class="cta rv"><a class="btn openbid" href="#send" aria-haspopup="dialog">Request terms</a></div></div>
 <div class="coin3d rv" id="coin" aria-hidden="true"><div class="spin" id="spin"><img class="obj float" src="../img/dial.webp" alt="" width="900" height="900"></div><div class="dchip glass"><small>Our reply</small><b>In writing</b><span>by email</span></div></div>
 </div></section>
@@ -934,5 +1100,42 @@ frame();
 <script>document.addEventListener('click',(e)=>{const c=document.querySelector('.cty');if(c&&c.open&&!c.contains(e.target))c.open=false});document.addEventListener('keydown',(e)=>{if(e.key==='Escape'){const c=document.querySelector('.cty');if(c)c.open=false}});</script>
 <script>window.goatcounter={path:function(p){return location.hostname.replace(/^www\./,'')+p}}</script>
 <script data-goatcounter="https://nairion.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+(()=>{const R=document.documentElement;if(!R.classList.contains('anim'))return;
+const q=(s,r=document)=>r.querySelector(s),qa=(s,r=document)=>[...r.querySelectorAll(s)];
+const wait=ms=>new Promise(r=>setTimeout(r,ms)),out=k=>1-Math.pow(1-k,3),io3=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+// Une fois, des que l'element entre dans la fenetre ; le mouvement se joue ensuite en entier
+const vu=(el,fn,m='0px 0px -22% 0px')=>{if(!el)return;const o=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){o.disconnect();fn(el)}},{rootMargin:m});o.observe(el)};
+const compte=(el,a,b,ms)=>{const t0=performance.now();(function f(t){const k=Math.min(1,Math.max(0,(t-t0)/ms));el.textContent=Math.round(a+(b-a)*out(k));k<1&&requestAnimationFrame(f)})(t0)};
+// 1. Les verres se remplissent
+const fl=q('.fl'),tot=q('#tot'),tg=qa('.tg');
+const G={o:{x:[27.4,37.66,46.83,57.7,69.2,80.8,92.6],l:[27.6,37.6,26.4,49.5,11.6,36],b:[78.4,78.9,79.5,80.1,80.6,81.4]},m:{x:[11.5,24.5,37.3,50.1,62.9,75.5,89],l:[28.6,40.1,28.6,51.3,15,40.1],b:[80.9,80.9,80.9,80.9,80.9,80.9]}},P=[12,6,8,4,5,6];
+if(fl){const fu=q('.fu',fl),vd=q('.vd',fl);document.fonts.ready.then(()=>{const c=tot.textContent;tot.textContent='41';tot.style.minWidth=tot.getBoundingClientRect().width+'px';tot.textContent=c});tot.textContent='0';
+ const go=async()=>{
+  const g=matchMedia('(max-width:900px)').matches?G.m:G.o,om=fu.cloneNode(true),li=fu.cloneNode(true);
+  om.className='ly om';li.className='ly';qa('img',om).concat(qa('img',li)).forEach(i=>{i.alt='';i.removeAttribute('fetchpriority')});
+  const pol=k=>{let p=[],bas=[];k.forEach((v,i)=>{const b=g.b[i],y=(b-(b-g.l[i])*v).toFixed(2)+'%';p.push(g.x[i]+'% '+y,g.x[i+1]+'% '+y);bas.push(g.x[i]+'% '+b+'%',g.x[i+1]+'% '+b+'%')});return 'polygon('+p.concat(bas.reverse()).join()+')'};
+  li.style.clipPath=pol([0,0,0,0,0,0]);
+  await Promise.race([Promise.all(qa('img',fl).map(i=>i.decode().catch(()=>{}))),wait(3500)]);
+  fu.before(om,li);await wait(260);
+  const D=1250,S=170,t0=performance.now();
+  (function f(t){const k=P.map((_,i)=>io3(Math.min(1,Math.max(0,(t-t0-i*S)/D))));
+   li.style.clipPath=pol(k);const s=k.reduce((a,v,i)=>a+v*P[i],0);tot.textContent=Math.round(s);om.style.opacity=(s/41).toFixed(3);
+   k.forEach((v,i)=>v>.8&&tg[i].classList.add('vu'));
+   if(k[5]<1)return requestAnimationFrame(f);
+   tot.textContent='41';fl.classList.add('done');q('.stot').classList.add('vu');setTimeout(()=>{om.remove();li.remove()},900)})(t0)};
+ vu(fl,go,'0px 0px -30% 0px')}
+// 2. Le rapport : pertes, puis annotations une par une, puis correction
+vu(q('.ix'),e=>e.classList.add('vu'));
+vu(q('.dr'),async e=>{await wait(350);for(const c of ['v1','v2','v3']){e.classList.add(c);await wait(480)}},'0px 0px -34% 0px');
+const n4=q('#n4');if(n4){n4.textContent='2';
+ vu(q('.fxb'),async e=>{e.classList.add('vu');await wait(260);compte(n4,2,4,800)},'0px 0px -28% 0px')}
+// 3. Rien de vide : on declenche avant l'entree dans l'ecran, et tout de suite apres un lien interne
+const pre=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');pre.unobserve(x.target)}}),{rootMargin:'0px 0px 12% 0px'});qa('.rv').forEach(e=>pre.observe(e));
+let tv;const vite=h=>{let c;try{c=h&&h.length>1&&q(h)}catch(e){}if(!c)return;R.classList.add('vite');qa('.rv',c).forEach(e=>e.classList.add('in'));clearTimeout(tv);tv=setTimeout(()=>R.classList.remove('vite'),1500)};
+vite(location.hash);addEventListener('hashchange',()=>vite(location.hash));
+qa('.cty a').forEach(a=>a.addEventListener('click',()=>q('.cty').open=false));
+})()
+</script>
 </body>
 </html>
