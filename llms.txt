@@ -10,6 +10,9 @@ Part of Nairion (https://nairion.com), a private holding.
 - [Australia](https://masisvltd.com/australia/): tender responses (AusTender, buy.nsw, VendorPanel).
 - [Canada](https://masisvltd.com/canada/): technical bids in English or French (CanadaBuys, SEAO).
 
+## Major bids
+- [Major bids](https://masisvltd.com/major-bids/): public bids of £10 million and above. Independent marking of a finished draft, or the full response. Terms on request.
+
 ## Sectors (UK)
 - [Care and health](https://masisvltd.com/care/)
 - [Facilities](https://masisvltd.com/facilities/)
